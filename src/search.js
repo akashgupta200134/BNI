@@ -1,237 +1,286 @@
 // src/search.js
-import cfg from '../config.js';
+import fs   from 'fs';
+import path from 'path';
+import cfg  from '../config.js';
 
 export async function runMemberSearch(page, countryName, categoryName) {
   console.log(`[Search] Country="${countryName}"  Category="${categoryName}"`);
 
-  // ── Always do a hard reload to reset page state between categories ─────
-  // Critical fix: after first category, page retains previous filter state.
-  // Hard reload guarantees a clean slate every time.
+  // Hard reload to reset React filter state between categories
   await page.goto(cfg.SEARCH_URL, {
-    waitUntil: 'networkidle',
+    waitUntil: 'domcontentloaded',
     timeout:   cfg.NAV_TIMEOUT,
   });
-  await page.waitForTimeout(3000);
 
-  // ── Wait for React to fully mount ─────────────────────────────────────
-  // In headless mode React takes longer. Wait for #root to have children.
+  // Wait for React #root and interactive buttons to mount
   await page.waitForFunction(() => {
     const root = document.querySelector('#root');
     return root && root.children.length > 0 && document.querySelectorAll('button').length > 0;
   }, { timeout: 30_000 }).catch(() => console.warn('[Search] React mount check timed out'));
 
-  await page.waitForTimeout(2000);
-
-  // ── DEBUG: log what buttons exist ─────────────────────────────────────
-  const pageButtons = await page.evaluate(() =>
-    [...document.querySelectorAll('button')].map(b => b.textContent.trim()).filter(Boolean)
-  );
-  console.log('[Search] Buttons on page:', pageButtons.slice(0, 10));
-
-  // ── Click Filter button with multiple selector strategies ─────────────
-  const filterClicked = await clickFilterButton(page);
-  if (!filterClicked) {
-    throw new Error('Could not click Filter button — check debug output above');
-  }
   await page.waitForTimeout(1500);
 
-  // ── Country ────────────────────────────────────────────────────────────
+  // Open Filter panel
+  const filterClicked = await clickFilterButton(page);
+  if (!filterClicked) {
+    await saveDebugScreenshot(page, 'filter_fail');
+    throw new Error('Could not click Filter button');
+  }
+  await page.waitForTimeout(1000);
+
+  // Set Country (handles both <input> autocomplete and <div role="combobox"> MUI Select)
   console.log(`[Search] Setting Country = ${countryName}`);
-  await setComboBox(page, 'Select Country', countryName.trim().substring(0, 3).toLowerCase());
-  await page.waitForTimeout(800);
-  await clickOption(page, countryName.trim());
+  await setComboBoxOrSelect(page, 'Select Country', countryName.trim(), true);
   await page.waitForTimeout(800);
 
-  // ── Category ───────────────────────────────────────────────────────────
+  // Select Category using the exact parent + sub-category from Category_Country.xlsx
   console.log(`[Search] Setting Category = ${categoryName}`);
-  const searchTerm = extractSearchTerm(categoryName);
-  console.log(`[Search] Typing search term: "${searchTerm}"`);
-  await setComboBox(page, 'Search Category', searchTerm);
-  await page.waitForTimeout(1200);
-
-  const catClicked = await clickCategoryOption(page, categoryName);
+  const catClicked = await selectCategoryFromExcel(page, categoryName);
   if (!catClicked) {
-    // CRITICAL: never blind-select with ArrowDown+Enter. If we can't match
-    // the category, that previously caused the search to run with NO
-    // category filter at all (or a wrong one), polluting the sheet with
-    // unrelated members. Throw instead — bot.js already handles search
-    // failures per-category and skips that one without breaking the run.
+    await saveDebugScreenshot(page, `cat_fail_${sanitizeFile(categoryName)}`);
     throw new Error(
-      `[Search] Could not find/select category option for "${categoryName}" — ` +
-      `aborting this category rather than risk selecting the wrong filter.`
+      `[Search] Could not find/select category option for "${categoryName}" — aborting category.`
     );
   }
   await page.waitForTimeout(800);
 
-  // ── Search Members ─────────────────────────────────────────────────────
+  // Click Search Members
   await clickSearchMembersButton(page);
   console.log('[Search] Waiting for results...');
 
-  try {
-    await page.waitForSelector('text=Search Results', { timeout: 30_000 });
-  } catch {
-    console.warn('[Search] "Search Results" text not found — continuing anyway');
-  }
-  await page.waitForTimeout(cfg.WAIT_AFTER_SEARCH || 5000);
+  await page.waitForSelector('text=/Search Results/i', { timeout: 30_000 })
+    .catch(() => console.warn('[Search] "Search Results" header not found — continuing anyway'));
+  await page.waitForTimeout(cfg.WAIT_AFTER_SEARCH || 4000);
 
-  // ── Scroll results container ───────────────────────────────────────────
-  await scrollResultsContainer(page);
-
-  // ── Extract members ────────────────────────────────────────────────────
-  const members = await extractMembersTable(page);
-  console.log(`[Search] Extracted ${members.length} members.`);
+  // Scroll AND harvest incrementally so virtualized rows (>20) are never lost
+  const members = await scrollAndHarvestMembers(page);
+  console.log(`[Search] Total unique members harvested: ${members.length}`);
   return members;
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-//  Click the Filter button — tries 6 different selector strategies
-//  because in headless mode getByRole can fail if button text is in an SVG
+//  Parse Excel category "Parent (SubCategory)" and match BNI's 2-line option
 // ─────────────────────────────────────────────────────────────────────────────
-async function clickFilterButton(page) {
-  const strategies = [
-    // Strategy 1: exact role (works in headed mode)
-    async () => {
-      const btn = page.getByRole('button', { name: 'Filter' });
-      await btn.waitFor({ state: 'visible', timeout: 8000 });
-      await btn.click();
-      return true;
-    },
-    // Strategy 2: text content match
-    async () => {
-      const btn = page.locator('button:has-text("Filter")').first();
-      await btn.waitFor({ state: 'visible', timeout: 5000 });
-      await btn.click();
-      return true;
-    },
-    // Strategy 3: aria-label
-    async () => {
-      const btn = page.locator('button[aria-label*="Filter" i]').first();
-      await btn.waitFor({ state: 'visible', timeout: 5000 });
-      await btn.click();
-      return true;
-    },
-    // Strategy 4: find by position — Filter is always the first major button
-    // on the search page (before "Search Members")
-    async () => {
-      const buttons = page.locator('button').filter({ hasNotText: /sign|login|back/i });
-      const count   = await buttons.count();
-      for (let i = 0; i < Math.min(count, 5); i++) {
-        const text = await buttons.nth(i).textContent().catch(() => '');
-        if (text.toLowerCase().includes('filter')) {
-          await buttons.nth(i).click();
-          return true;
-        }
-      }
-      return false;
-    },
-    // Strategy 5: click by coordinates — Filter button is typically
-    // in the top-right area of the search bar
-    async () => {
-      const viewport = page.viewportSize() || { width: 1280, height: 720 };
-      // Filter button is roughly at 75% width, ~215px from top
-      await page.mouse.click(viewport.width * 0.75, 215);
-      await page.waitForTimeout(500);
-      // Check if filter panel appeared (combobox for Country)
-      const comboVisible = await page.locator('[role="combobox"]').first()
-        .isVisible({ timeout: 2000 }).catch(() => false);
-      return comboVisible;
-    },
-    // Strategy 6: JavaScript click on any button containing "filter" text
-    async () => {
-      const clicked = await page.evaluate(() => {
-        const btns = [...document.querySelectorAll('button')];
-        const filterBtn = btns.find(b =>
-          b.textContent.toLowerCase().includes('filter') ||
-          b.getAttribute('aria-label')?.toLowerCase().includes('filter')
-        );
-        if (filterBtn) { filterBtn.click(); return true; }
-        return false;
-      });
-      if (clicked) {
-        await page.waitForTimeout(1000);
-        return true;
-      }
-      return false;
-    },
-  ];
+function parseExcelCategory(categoryName) {
+  const match = categoryName.match(/^(.*?)\s*\(([^)]+)\)\s*$/);
+  if (match) {
+    return {
+      parent: match[1].trim(),
+      child:  match[2].trim(),
+    };
+  }
+  return {
+    parent: '',
+    child:  categoryName.trim(),
+  };
+}
 
-  for (let i = 0; i < strategies.length; i++) {
-    try {
-      const success = await strategies[i]();
-      if (success) {
-        console.log(`[Search] Filter clicked via strategy ${i + 1}`);
-        return true;
-      }
-    } catch (err) {
-      console.warn(`[Search] Filter strategy ${i + 1} failed: ${err.message.split('\n')[0]}`);
-      await page.waitForTimeout(1500);
+async function selectCategoryFromExcel(page, categoryName) {
+  const { parent, child } = parseExcelCategory(categoryName);
 
-      // After strategy 3 fails, do a page reload before trying position-based
-      if (i === 2) {
-        console.log('[Search] Reloading page before trying next strategies...');
-        await page.goto(cfg.SEARCH_URL, { waitUntil: 'networkidle', timeout: cfg.NAV_TIMEOUT });
-        await page.waitForTimeout(3000);
-        await page.waitForFunction(
-          () => document.querySelectorAll('button').length > 0,
-          { timeout: 15_000 }
-        ).catch(() => {});
-      }
+  // Attempt 1: Type the exact sub-category from Excel (e.g. "Event Planner", "Hotel", "Gifts")
+  await setComboBoxOrSelect(page, 'Search Category', child, false);
+  await page.waitForTimeout(1200);
+
+  if (await matchAndClickTwoLineOption(page, parent, child, categoryName)) {
+    return true;
+  }
+
+  // Attempt 2: If sub-category search returned no match and parent exists, search by parent
+  if (parent) {
+    console.log(`[Search] Retrying category lookup using parent: "${parent}"`);
+    await setComboBoxOrSelect(page, 'Search Category', parent, false);
+    await page.waitForTimeout(1200);
+
+    if (await matchAndClickTwoLineOption(page, parent, child, categoryName)) {
+      return true;
     }
   }
 
   return false;
 }
 
+async function matchAndClickTwoLineOption(page, excelParent, excelChild, fullCategoryName) {
+  const optionLocator = page.locator('[role="listbox"] [role="option"], .MuiAutocomplete-listbox li, [role="option"]');
+  const count = await optionLocator.count();
+
+  if (count === 0) {
+    console.warn('[Search] No dropdown options rendered.');
+    return false;
+  }
+
+  // Read innerText of every visible option (preserves newline between Parent & Child lines)
+  const rawOptions = [];
+  for (let i = 0; i < count; i++) {
+    const txt = await optionLocator.nth(i).innerText().catch(() => '');
+    rawOptions.push(txt.trim());
+  }
+
+  const normalize = s => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+  const targetParent = normalize(excelParent);
+  const targetChild  = normalize(excelChild);
+  const targetFull   = normalize(fullCategoryName);
+
+  let bestIndex = -1;
+  let bestScore = 0;
+
+  for (let i = 0; i < rawOptions.length; i++) {
+    const raw = rawOptions[i];
+    if (!raw) continue;
+
+    // BNI renders options as two lines:
+    //   Line 1: "Event & Business Service"
+    //   Line 2: "Event Planner"
+    const lines = raw.split(/\r?\n|>/).map(l => l.trim()).filter(Boolean);
+    const optParent = lines.length >= 2 ? normalize(lines[0]) : '';
+    const optChild  = normalize(lines[lines.length - 1]);
+    const optFull   = normalize(lines.join(' '));
+
+    let score = 0;
+    if (targetParent && optParent === targetParent && optChild === targetChild) {
+      score = 1000; // Exact match on BOTH parent and sub-category
+    } else if (optChild === targetChild) {
+      score = 900;  // Exact match on sub-category ("events" !== "corporate events")
+    } else if (optFull === targetFull) {
+      score = 850;
+    } else if (optChild.includes(targetChild) && targetChild.length > 4) {
+      score = 700;
+    }
+
+    if (score > bestScore) {
+      bestScore = score;
+      bestIndex = i;
+    }
+  }
+
+  if (bestIndex === -1 || bestScore < 700) {
+    console.warn(
+      `[Search] No confident option match for "${fullCategoryName}". Visible options:`,
+      rawOptions.map(o => o.replace(/\r?\n/g, ' > '))
+    );
+    return false;
+  }
+
+  const chosenLabel = rawOptions[bestIndex].replace(/\r?\n/g, ' > ');
+  await optionLocator.nth(bestIndex).click({ timeout: 5000 });
+  console.log(`[Search] Selected option [${bestIndex}]: "${chosenLabel}" (score=${bestScore})`);
+  return true;
+}
+
 // ─────────────────────────────────────────────────────────────────────────────
-//  Set a MUI combobox value
+//  Click Filter button
 // ─────────────────────────────────────────────────────────────────────────────
-async function setComboBox(page, labelText, fillValue) {
+async function clickFilterButton(page) {
+  const alreadyOpen = await page.locator('[role="combobox"]').first()
+    .isVisible({ timeout: 1000 }).catch(() => false);
+  if (alreadyOpen) return true;
+
+  const strategies = [
+    async () => {
+      const btn = page.getByRole('button', { name: /filter/i }).first();
+      await btn.waitFor({ state: 'visible', timeout: 6000 });
+      await btn.click();
+      return true;
+    },
+    async () => {
+      const btn = page.locator('button:has-text("Filter"), button[aria-label*="Filter" i]').first();
+      await btn.waitFor({ state: 'visible', timeout: 5000 });
+      await btn.click();
+      return true;
+    },
+    async () => {
+      return await page.evaluate(() => {
+        const btn = [...document.querySelectorAll('button')].find(b =>
+          b.textContent.toLowerCase().includes('filter') ||
+          b.getAttribute('aria-label')?.toLowerCase().includes('filter')
+        );
+        if (btn) { btn.click(); return true; }
+        return false;
+      });
+    },
+  ];
+
+  for (let i = 0; i < strategies.length; i++) {
+    try {
+      if (await strategies[i]()) {
+        await page.waitForTimeout(600);
+        const comboReady = await page.locator('[role="combobox"], input[placeholder*="Country" i], input[placeholder*="Category" i]')
+          .first().isVisible({ timeout: 3000 }).catch(() => false);
+        if (comboReady) {
+          console.log(`[Search] Filter opened via strategy ${i + 1}`);
+          return true;
+        }
+      }
+    } catch (err) {
+      console.warn(`[Search] Filter strategy ${i + 1} failed: ${err.message.split('\n')[0]}`);
+    }
+  }
+  return false;
+}
+
+// ─────────────────────────────────────────────────────────────────────────────
+//  Handles BOTH <input> (MuiAutocomplete) and <div role="combobox"> (MuiSelect)
+// ─────────────────────────────────────────────────────────────────────────────
+async function setComboBoxOrSelect(page, labelText, value, autoSelectOption = false) {
   const selectors = [
     `[role="combobox"][aria-label*="${labelText}" i]`,
     `input[aria-label*="${labelText}" i]`,
     `input[placeholder*="${labelText}" i]`,
+    `label:has-text("${labelText}") ~ div [role="combobox"]`,
+    `label:has-text("${labelText}") ~ div input`,
   ];
 
+  let target = null;
   for (const sel of selectors) {
-    try {
-      const el = page.locator(sel).first();
-      const vis = await el.isVisible({ timeout: 4000 }).catch(() => false);
-      if (vis) {
-        await el.click();
-        await el.fill(fillValue);
-        return;
-      }
-    } catch { /* try next */ }
+    const el = page.locator(sel).first();
+    if (await el.isVisible({ timeout: 2500 }).catch(() => false)) {
+      target = el;
+      break;
+    }
   }
 
-  // Fallback: find by role combobox and match placeholder/label
-  try {
-    const combo = page.getByRole('combobox', { name: new RegExp(labelText, 'i') }).first();
-    await combo.click();
-    await combo.fill(fillValue);
-  } catch (err) {
-    throw new Error(`[Search] Could not set combobox "${labelText}": ${err.message}`);
+  if (!target) {
+    target = page.getByRole('combobox', { name: new RegExp(labelText, 'i') }).first();
+    await target.waitFor({ state: 'visible', timeout: 5000 });
+  }
+
+  await target.click();
+  await page.waitForTimeout(400);
+
+  const isTextInput = await target.evaluate(el =>
+    el.tagName === 'INPUT' || el.tagName === 'TEXTAREA' || el.isContentEditable
+  );
+
+  if (isTextInput) {
+    await target.fill('');
+    await target.fill(value);
+    await page.waitForTimeout(700);
+  }
+
+  if (autoSelectOption) {
+    await clickExactOrBestOption(page, value);
   }
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-//  Click a dropdown option by text
-// ─────────────────────────────────────────────────────────────────────────────
-async function clickOption(page, text) {
-  try {
-    await page.getByRole('option', { name: text }).first().click({ timeout: 8000 });
+async function clickExactOrBestOption(page, targetText) {
+  const clean = targetText.trim();
+  const exact = page.getByRole('option', { name: clean, exact: true }).first();
+  if (await exact.isVisible({ timeout: 4000 }).catch(() => false)) {
+    await exact.click();
     return;
-  } catch { /* try next */ }
+  }
 
-  try {
-    await page.locator(`[role="option"]:has-text("${text}")`).first().click({ timeout: 5000 });
-    return;
-  } catch { /* try next */ }
+  const options = page.locator('[role="option"]');
+  const count   = await options.count();
+  for (let i = 0; i < count; i++) {
+    const txt = (await options.nth(i).innerText().catch(() => '')).trim();
+    if (txt.toLowerCase() === clean.toLowerCase()) {
+      await options.nth(i).click();
+      return;
+    }
+  }
 
-  // Fallback: keyboard select
-  await page.keyboard.press('ArrowDown');
-  await page.waitForTimeout(200);
-  await page.keyboard.press('Enter');
+  throw new Error(`[Search] Option "${clean}" not found in dropdown`);
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
@@ -239,13 +288,13 @@ async function clickOption(page, text) {
 // ─────────────────────────────────────────────────────────────────────────────
 async function clickSearchMembersButton(page) {
   const strategies = [
-    () => page.getByRole('button', { name: 'Search Members' }).click({ timeout: 8000 }),
+    () => page.getByRole('button', { name: /Search Members/i }).first().click({ timeout: 8000 }),
     () => page.locator('button:has-text("Search Members")').first().click({ timeout: 5000 }),
     () => page.evaluate(() => {
       const btn = [...document.querySelectorAll('button')]
-        .find(b => b.textContent.includes('Search Members'));
-      if (btn) { btn.click(); return true; }
-      return false;
+        .find(b => b.textContent.toLowerCase().includes('search members'));
+      if (!btn) throw new Error('Button not found');
+      btn.click();
     }),
   ];
 
@@ -259,164 +308,158 @@ async function clickSearchMembersButton(page) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-//  Scroll the results container — waits for BNI to load each batch before
-//  continuing, and only stops when NO new rows appear after multiple retries
+//  Scroll AND incrementally harvest visible rows at every step (>20 rows)
 // ─────────────────────────────────────────────────────────────────────────────
-async function scrollResultsContainer(page) {
-  console.log('[Search] Scrolling results container...');
+async function scrollAndHarvestMembers(page) {
+  const harvested = new Map();
 
-  // ── Step 1: Find the scrollable container (Node context) ─────────────────
-  // We do the container-finding outside evaluate so we can use
-  // page.waitForFunction between scrolls (evaluate can't await across ticks)
-  const containerHandle = await page.evaluateHandle(() => {
-    const allEls = [...document.querySelectorAll('*')];
-    let container = null;
-    for (const el of allEls) {
-      const overflow = window.getComputedStyle(el).overflowY;
-      if (
-        (overflow === 'auto' || overflow === 'scroll') &&
-        el.scrollHeight > el.clientHeight + 50 &&
-        el.querySelectorAll('a').length >= 3
-      ) {
-        container = el; // keep iterating — we want the innermost matching el
+  const harvestNow = async () => {
+    const batch = await extractVisibleMembers(page);
+    let newlyAdded = 0;
+    for (const m of batch) {
+      const key = m.profileUrl
+        ? m.profileUrl.toLowerCase()
+        : `${m.Name.toLowerCase()}|${m.Chapter.toLowerCase()}|${m.Company.toLowerCase()}`;
+      if (!harvested.has(key)) {
+        harvested.set(key, m);
+        newlyAdded++;
       }
     }
-    return container;
+    return newlyAdded;
+  };
+
+  const expectedTotal = await page.evaluate(() => {
+    const text = document.body?.innerText || '';
+    const m = text.match(/Search Results\s*\((\d+)\)/i) || text.match(/\b\d+\s*[-–]\s*\d+\s+of\s+(\d+)/i);
+    return m ? parseInt(m[1], 10) : null;
   });
+  if (expectedTotal) {
+    console.log(`[Search] UI reports ${expectedTotal} total results.`);
+  }
 
-  const isValidContainer = await page.evaluate(el => el !== null, containerHandle);
+  await harvestNow();
+  console.log(`[Scroll] Initial visible members harvested: ${harvested.size}`);
 
-  if (!isValidContainer) {
-    // ── Fallback: mouse wheel scroll ────────────────────────────────────────
-    console.log('[Search] No scrollable container found — trying mouse wheel fallback...');
-    try {
-      const box = await page.locator('text=Search Results').boundingBox();
-      if (box) {
-        await page.mouse.move(box.x + box.width / 2, box.y + 200);
-      } else {
-        await page.mouse.move(640, 400);
+  const resultsBox = await page.locator('text=/Search Results/i').first()
+    .boundingBox().catch(() => null);
+  const wheelX = resultsBox ? resultsBox.x + Math.max(200, resultsBox.width / 2) : 640;
+  const wheelY = resultsBox ? Math.min(resultsBox.y + 180, 500) : 400;
+  await page.mouse.move(wheelX, wheelY);
+
+  let staleRounds = 0;
+  let step        = 0;
+  const MAX_STEPS = 400;
+  const MAX_STALE = 6;
+
+  while (staleRounds < MAX_STALE && step < MAX_STEPS) {
+    step++;
+
+    if (expectedTotal && harvested.size >= expectedTotal) {
+      console.log(`[Scroll] Reached expected total (${harvested.size}/${expectedTotal}).`);
+      break;
+    }
+
+    const loadMoreBtn = page.locator(
+      'button:has-text("Load More"), button:has-text("Show More"), button:has-text("View More")'
+    ).first();
+    if (await loadMoreBtn.isVisible({ timeout: 300 }).catch(() => false)) {
+      await loadMoreBtn.click().catch(() => {});
+      await page.waitForTimeout(1500);
+      const added = await harvestNow();
+      console.log(`[Scroll] Clicked Load More → total harvested: ${harvested.size} (+${added})`);
+      staleRounds = added > 0 ? 0 : staleRounds + 1;
+      continue;
+    }
+
+    const scrollState = await page.evaluate(() => {
+      const candidates = [...document.querySelectorAll('*')].filter(el => {
+        if (el.scrollHeight <= el.clientHeight + 20) return false;
+        const style = window.getComputedStyle(el);
+        if (style.display === 'none' || style.visibility === 'hidden') return false;
+        return el.querySelectorAll('a, [role="row"], tr').length >= 3;
+      });
+
+      candidates.sort((a, b) => (b.scrollHeight - b.clientHeight) - (a.scrollHeight - a.clientHeight));
+
+      let movedContainer = false;
+      for (const el of candidates.slice(0, 3)) {
+        const before = el.scrollTop;
+        const delta  = Math.max(350, Math.floor(el.clientHeight * 0.7));
+        el.scrollTop = before + delta;
+        el.dispatchEvent(new Event('scroll', { bubbles: true }));
+        if (el.scrollTop > before) movedContainer = true;
       }
 
-      let prevCount  = 0;
-      let stableRounds = 0;
+      const doc = document.scrollingElement || document.documentElement;
+      const winBefore = doc.scrollTop;
+      window.scrollBy(0, 500);
+      const movedWindow = doc.scrollTop > winBefore;
 
-      while (stableRounds < 6) {
-        await page.mouse.wheel(0, 600);
-        // Wait up to 5s for new rows to appear
-        await page.waitForFunction(
-          (prev) => document.querySelectorAll('tr td:first-child a, [role="row"] a').length > prev,
-          prevCount,
-          { timeout: 5000 }
-        ).catch(() => {}); // timeout = no new rows loaded, that's fine
+      return { moved: movedContainer || movedWindow };
+    });
 
-        const curCount = await page.evaluate(() =>
-          document.querySelectorAll('tr td:first-child a, [role="row"] a').length
+    await page.mouse.wheel(0, 450);
+    await page.waitForTimeout(900);
+
+    const newlyAdded = await harvestNow();
+
+    if (newlyAdded > 0 || scrollState.moved) {
+      staleRounds = 0;
+      if (newlyAdded > 0 || step % 5 === 0) {
+        console.log(
+          `[Scroll] Step ${step} | Harvested: ${harvested.size}` +
+          `${expectedTotal ? `/${expectedTotal}` : ''} (+${newlyAdded})`
         );
-        console.log(`[Scroll-Wheel] Links visible: ${curCount}`);
-
-        if (curCount > prevCount) {
-          prevCount    = curCount;
-          stableRounds = 0;
-        } else {
-          stableRounds++;
-        }
       }
-    } catch (err) {
-      console.warn('[Search] Mouse wheel fallback failed:', err.message);
-    }
-
-    await page.waitForTimeout(2000);
-    const finalCount = await page.evaluate(() =>
-      document.querySelectorAll('tr td:first-child a, [role="row"] a').length
-    );
-    console.log(`[Search] After scroll: ~${finalCount} member links visible`);
-    return;
-  }
-
-  // ── Step 2: Scroll incrementally, waiting for BNI to load each batch ─────
-  console.log('[Search] Found scrollable container — starting incremental scroll...');
-
-  let prevCount    = 0;
-  let stableRounds = 0;
-  let totalScrolls = 0;
-
-  // Count links using both table and div-row selectors
-  const countLinks = () => page.evaluate(el => el.querySelectorAll('a').length, containerHandle);
-
-  while (stableRounds < 6) {   // 6 rounds × up to 8s each = up to 48s of patience
-    // Scroll down by one viewport-ish chunk
-    await page.evaluate(el => { el.scrollTop += 600; }, containerHandle);
-    totalScrolls++;
-
-    // Wait for BNI to load new rows — up to 8 seconds per scroll step.
-    // If new links appear before timeout, we continue immediately.
-    // If nothing loads in 8s, we treat it as a stable (no-new-data) round.
-    try {
-      await page.waitForFunction(
-        ({ el, prev }) => el.querySelectorAll('a').length > prev,
-        { el: containerHandle, prev: prevCount },
-        { timeout: 8000 }
-      );
-    } catch {
-      // No new rows loaded within 8s — count as stable
-    }
-
-    const curCount = await countLinks();
-    console.log(`[Scroll] Step ${totalScrolls} — links in container: ${curCount}`);
-
-    if (curCount > prevCount) {
-      prevCount    = curCount;
-      stableRounds = 0;             // new data appeared — keep scrolling
     } else {
-      stableRounds++;
-      console.log(`[Scroll] No new rows (stable round ${stableRounds}/6)`);
+      staleRounds++;
+      console.log(`[Scroll] Step ${step} — no new rows or scroll movement (${staleRounds}/${MAX_STALE})`);
 
-      // On stable rounds, do an extra big jump to make sure we're at bottom
-      if (stableRounds === 3) {
-        console.log('[Scroll] Jumping to bottom to confirm end of list...');
-        await page.evaluate(el => { el.scrollTop = el.scrollHeight; }, containerHandle);
-        await page.waitForTimeout(5000); // give BNI extra time after jump
-        const afterJump = await countLinks();
-        console.log(`[Scroll] After bottom-jump: ${afterJump} links`);
-        if (afterJump > prevCount) {
-          prevCount    = afterJump;
-          stableRounds = 0;           // more data loaded — restart
+      if (staleRounds === 3) {
+        await page.mouse.wheel(0, -300);
+        await page.waitForTimeout(500);
+        await page.mouse.wheel(0, 800);
+        await page.waitForTimeout(2500);
+        const nudgeAdded = await harvestNow();
+        if (nudgeAdded > 0) {
+          staleRounds = 0;
+          console.log(`[Scroll] Nudge unlocked +${nudgeAdded} rows (total: ${harvested.size})`);
         }
       }
     }
   }
 
-  await containerHandle.dispose();
+  await page.waitForTimeout(1000);
+  await harvestNow();
 
-  console.log(`[Search] Scroll complete after ${totalScrolls} steps.`);
-  await page.waitForTimeout(2000);
-
-  const finalCount = await page.evaluate(() =>
-    document.querySelectorAll('tr td:first-child a, [role="row"] a').length
-  );
-  console.log(`[Search] After scroll: ~${finalCount} member links visible`);
+  return [...harvested.values()];
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-//  Extract member rows from the results table
+//  Extract currently rendered member rows from DOM
 // ─────────────────────────────────────────────────────────────────────────────
-async function extractMembersTable(page) {
+async function extractVisibleMembers(page) {
   const BASE = 'https://www.bniconnectglobal.com';
 
   return await page.evaluate((base) => {
     const results = [];
     const seen    = new Set();
-    const NAV_WORDS = ['Help', 'Home', 'Search', 'Filter', 'Back', 'Sign In',
-                       'Connect', 'My BNI', 'Dashboard', 'Settings', 'Support',
-                       'zendesk', 'BNI Connect'];
+    const NAV_EXACT = new Set([
+      'help', 'home', 'search', 'filter', 'back', 'sign in',
+      'connect', 'my bni', 'dashboard', 'settings', 'support', 'bni connect',
+    ]);
 
-    // Find Search Results section to scope extraction
+    const isNavText = (txt) => {
+      const low = txt.trim().toLowerCase();
+      return NAV_EXACT.has(low) || low.includes('zendesk');
+    };
+
     let searchSection = null;
     for (const el of document.querySelectorAll('h1,h2,h3,h4,h5,h6,p,div,span')) {
-      if (el.childElementCount === 0 && el.textContent.trim() === 'Search Results') {
+      if (el.childElementCount === 0 && /^Search Results/i.test(el.textContent.trim())) {
         let parent = el.parentElement;
-        for (let d = 0; d < 5; d++) {
-          if (parent && parent.querySelectorAll('a').length >= 3) {
+        for (let d = 0; d < 6; d++) {
+          if (parent && parent.querySelectorAll('a, [role="row"], tr').length >= 2) {
             searchSection = parent;
             break;
           }
@@ -427,17 +470,19 @@ async function extractMembersTable(page) {
     }
     const scope = searchSection || document.body;
 
-    // Strategy 1: HTML table rows
+    // Strategy 1: Standard HTML <table> rows
     scope.querySelectorAll('tr').forEach(row => {
       const cells    = row.querySelectorAll('td');
       if (cells.length < 4) return;
       const nameLink = cells[0].querySelector('a');
       if (!nameLink) return;
       const name = nameLink.innerText.trim();
-      if (!name || seen.has(name)) return;
-      if (NAV_WORDS.some(w => name.includes(w))) return;
-      seen.add(name);
+      if (!name || isNavText(name)) return;
       const href = nameLink.getAttribute('href') || '';
+      const key  = `${name}|${href}`;
+      if (seen.has(key)) return;
+      seen.add(key);
+
       results.push({
         Name:                   name,
         Chapter:                cells[1]?.innerText.trim() || '',
@@ -447,90 +492,84 @@ async function extractMembersTable(page) {
         profileUrl: href ? (href.startsWith('http') ? href : base + href) : '',
       });
     });
-
     if (results.length > 0) return results;
 
-    // Strategy 2: React div-based rows
-    // FIX: previously assumed a fixed positional order (Chapter, Company,
-    // City, Industry) after filtering blank text nodes. When BNI's DOM
-    // genuinely omits a field (e.g. no Company text node rendered), every
-    // field after it shifted left by one, corrupting Company/City/Industry.
-    // Now we classify each text fragment by its CONTENT pattern instead of
-    // its position, so missing fields stay missing instead of causing a shift.
+    // Strategy 2: ARIA grid rows ([role="row"])
+    scope.querySelectorAll('[role="row"]').forEach(row => {
+      const cells = [...row.querySelectorAll('[role="cell"], [role="gridcell"]')];
+      if (cells.length < 3) return;
+      const nameLink = cells[0].querySelector('a') || row.querySelector('a');
+      const name     = (nameLink ? nameLink.innerText : cells[0].innerText).trim();
+      if (!name || isNavText(name) || name.toLowerCase() === 'name') return;
+      const href = nameLink?.getAttribute('href') || '';
+      const key  = `${name}|${href}`;
+      if (seen.has(key)) return;
+      seen.add(key);
+
+      results.push({
+        Name:                   name,
+        Chapter:                cells[1]?.innerText.trim() || '',
+        Company:                cells[2]?.innerText.trim() || '',
+        City:                   cells[3]?.innerText.trim() || '',
+        IndustryClassification: cells[4]?.innerText.trim() || '',
+        profileUrl: href ? (href.startsWith('http') ? href : base + href) : '',
+      });
+    });
+    if (results.length > 0) return results;
+
+    // Strategy 3: React div/card-based rows
     scope.querySelectorAll('a').forEach(anchor => {
       const name = anchor.innerText.trim();
-      if (!name || name.length > 80 || seen.has(name)) return;
-      if (NAV_WORDS.some(w => name.toLowerCase().includes(w.toLowerCase()))) return;
+      if (!name || name.length > 80 || isNavText(name)) return;
       if (!/[a-zA-Z]/.test(name)) return;
+
+      const href = anchor.getAttribute('href') || '';
+      const key  = `${name}|${href}`;
+      if (seen.has(key)) return;
 
       let rowContainer = anchor.parentElement;
       for (let d = 0; d < 6; d++) {
         if (!rowContainer) break;
-        const texts = [...rowContainer.querySelectorAll('p, span, td')]
-          .map(el => el.innerText.trim())
-          .filter(t => t && t !== name && t.length > 1);
-        if (texts.length >= 3) break;
+        const leafTexts = getLeafTexts(rowContainer, name);
+        if (leafTexts.length >= 2 && leafTexts.length <= 10) break;
         rowContainer = rowContainer.parentElement;
       }
       if (!rowContainer) return;
 
-      const cols = [...rowContainer.querySelectorAll('p, td')]
-        .map(el => el.innerText.trim())
-        .filter(t => t && t !== name && !/^[A-Z]{1,3}$/.test(t) && t !== '+');
+      const cols = getLeafTexts(rowContainer, name);
+      if (cols.length === 0) return;
 
-      // Classify each fragment by pattern rather than assuming fixed position:
-      //  - Industry/Classification always contains " > " (breadcrumb format)
-      //  - City is usually short (<= 3-4 words) and doesn't contain " > "
-      //  - Chapter is typically the BNI chapter name (often starts with "BNI"
-      //    or is a single capitalized word/phrase, no commas)
-      //  - Company is whatever's left — usually the longest remaining fragment
       let chapter = '', company = '', city = '', industry = '';
       const remaining = [];
 
       for (const text of cols) {
         if (text.includes(' > ')) {
-          // This is the Industry/Classification breadcrumb
           if (!industry) industry = text;
-          else remaining.push(text); // shouldn't normally happen
         } else {
           remaining.push(text);
         }
       }
 
-      // From the non-industry fragments, identify Chapter (usually first,
-      // often starts with "BNI" or has no comma/space-heavy city pattern)
-      // and City (often contains a comma, or is the fragment right before
-      // the industry breadcrumb, or matches common city-name patterns).
       if (remaining.length >= 3) {
-        // Standard case: [Chapter, Company, City, ...]
         chapter = remaining[0] || '';
         company = remaining[1] || '';
         city    = remaining[2] || '';
       } else if (remaining.length === 2) {
-        // One field is missing — figure out which by pattern.
-        // If the 2nd fragment looks like a city (short, capitalized place
-        // name, often single word or word+comma) and industry exists,
-        // assume Company is the missing one and shift accordingly.
         const looksLikeCity = (t) =>
           t.length < 30 && /^[A-Za-z][A-Za-z\s.,'-]*$/.test(t) && t.split(' ').length <= 4;
 
         if (industry && looksLikeCity(remaining[1])) {
-          // [Chapter, City] — Company missing
           chapter = remaining[0] || '';
-          company = '';
           city    = remaining[1] || '';
         } else {
-          // [Chapter, Company] — City missing
           chapter = remaining[0] || '';
           company = remaining[1] || '';
-          city    = '';
         }
       } else if (remaining.length === 1) {
         chapter = remaining[0] || '';
       }
 
-      const href = anchor.getAttribute('href') || '';
-      seen.add(name);
+      seen.add(key);
       results.push({
         Name:                   name,
         Chapter:                chapter,
@@ -541,140 +580,36 @@ async function extractMembersTable(page) {
       });
     });
 
+    function getLeafTexts(container, excludeName) {
+      const texts = [];
+      const seenT = new Set();
+      container.querySelectorAll('p, span, td, div').forEach(el => {
+        if (el.children.length > 0) return;
+        const t = (el.innerText || '').trim();
+        if (!t || t === excludeName || t.length <= 1) return;
+        if (/^[A-Z]{1,3}$/.test(t) || t === '+') return;
+        if (!seenT.has(t)) {
+          seenT.add(t);
+          texts.push(t);
+        }
+      });
+      return texts;
+    }
+
     return results;
   }, BASE);
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-//  Helpers
-// ─────────────────────────────────────────────────────────────────────────────
-function extractSearchTerm(categoryName) {
-  const match = categoryName.match(/\(([^)]+)\)/);
-  if (match) return match[1].split('/')[0].split(' ')[0];
-  return categoryName.split(' ')[0];
+function sanitizeFile(s) {
+  return s.replace(/[^a-z0-9]+/gi, '_').substring(0, 40);
 }
 
-async function clickCategoryOption(page, categoryName) {
-  // ── Step 1: Try exact / near-exact text candidates first (fast path) ─────
-  const candidates = [
-    categoryName,
-    categoryName.replace(/\(([^)]+)\)/, '> $1'),
-    categoryName.replace(/.*\(([^)]+)\).*/, '$1'),
-    categoryName.replace(/\s*\([^)]*\)/, '').trim(),
-  ];
-
-  for (const text of candidates) {
-    try {
-      const opt   = page.getByRole('option', { name: text.trim() });
-      const count = await opt.count();
-      if (count > 0) {
-        await opt.first().click({ timeout: 3000 });
-        console.log(`[Search] Selected: "${text.trim()}"`);
-        return true;
-      }
-    } catch { /* try next */ }
-
-    try {
-      const opt = page.locator(`[role="option"]:has-text("${text.trim()}")`).first();
-      if (await opt.isVisible({ timeout: 2000 }).catch(() => false)) {
-        await opt.click();
-        console.log(`[Search] Selected (locator): "${text.trim()}"`);
-        return true;
-      }
-    } catch { /* try next */ }
-  }
-
-  // ── Step 2: Fixed candidates failed — read ALL rendered options from the
-  // dropdown and find the best fuzzy match. This handles cases where BNI
-  // renders the option differently than our guessed patterns (different
-  // separator, different casing, extra words, etc).
-  console.warn(`[Search] Fixed candidates failed for "${categoryName}" — reading live dropdown options...`);
-
-  const liveOptions = await page.evaluate(() => {
-    return [...document.querySelectorAll('[role="option"]')]
-      .map(el => el.textContent.trim())
-      .filter(Boolean);
-  });
-
-  if (liveOptions.length === 0) {
-    console.error('[Search] No dropdown options rendered at all.');
-    return false;
-  }
-
-  console.log(`[Search] Live options found (${liveOptions.length}):`, liveOptions.slice(0, 15));
-
-  // Extract the "core" identifying text from the requested category
-  // e.g. "Legal & Accounting (Administrative Services)" -> "Administrative Services"
-  const parenMatch  = categoryName.match(/\(([^)]+)\)/);
-  const coreText    = (parenMatch ? parenMatch[1] : categoryName).toLowerCase().trim();
-  const fullLower   = categoryName.toLowerCase();
-
-  const normalize = s => s.toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
-  const coreNorm   = normalize(coreText);
-  const fullNorm   = normalize(categoryName);
-
-  // Score each live option: prefer ones containing the full normalized name,
-  // then ones containing the core (parenthesized) part, then word-overlap.
-  let bestOption = null;
-  let bestScore  = 0;
-
-  for (const opt of liveOptions) {
-    const optNorm = normalize(opt);
-    let score = 0;
-
-    if (optNorm === fullNorm) score = 1000;                              // exact full match
-    else if (optNorm.includes(fullNorm)) score = 900;                    // full contained
-    else if (optNorm === coreNorm) score = 800;                          // exact core match
-    else if (optNorm.includes(coreNorm) && coreNorm.length > 3) score = 700; // core contained
-    else {
-      // word overlap score — count shared significant words
-      const optWords  = new Set(optNorm.split(' ').filter(w => w.length > 2));
-      const coreWords = coreNorm.split(' ').filter(w => w.length > 2);
-      const shared    = coreWords.filter(w => optWords.has(w)).length;
-      if (shared > 0 && coreWords.length > 0) {
-        score = 200 + (shared / coreWords.length) * 400; // up to 600
-      }
-    }
-
-    if (score > bestScore) {
-      bestScore  = score;
-      bestOption = opt;
-    }
-  }
-
-  // Require a reasonably confident match — refuse to guess on weak overlap
-  const MIN_CONFIDENT_SCORE = 400;
-  if (!bestOption || bestScore < MIN_CONFIDENT_SCORE) {
-    console.error(
-      `[Search] No confident match for "${categoryName}" among live options ` +
-      `(best="${bestOption}" score=${bestScore}). Refusing to select.`
-    );
-    return false;
-  }
-
-  console.log(`[Search] Best fuzzy match: "${bestOption}" (score=${bestScore})`);
-
+async function saveDebugScreenshot(page, prefix) {
   try {
-    await page.getByRole('option', { name: bestOption, exact: true }).first()
-      .click({ timeout: 5000 });
-    console.log(`[Search] Selected via fuzzy match: "${bestOption}"`);
-    return true;
-  } catch {
-    try {
-      await page.locator(`[role="option"]:has-text("${bestOption}")`).first()
-        .click({ timeout: 5000 });
-      console.log(`[Search] Selected via fuzzy match (locator): "${bestOption}"`);
-      return true;
-    } catch (err) {
-      console.error(`[Search] Failed to click matched option: ${err.message}`);
-      return false;
-    }
-  }
+    const dir = path.join(cfg.PROFILE_DIR, 'debug');
+    fs.mkdirSync(dir, { recursive: true });
+    const file = path.join(dir, `${prefix}_${Date.now()}.png`);
+    await page.screenshot({ path: file, fullPage: false });
+    console.log(`[Debug] Screenshot saved → ${file}`);
+  } catch { /* ignore */ }
 }
-
-
-
-//updated one
-
-
-
