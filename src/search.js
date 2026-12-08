@@ -6,13 +6,11 @@ import cfg  from '../config.js';
 export async function runMemberSearch(page, countryName, categoryName) {
   console.log(`[Search] Country="${countryName}"  Category="${categoryName}"`);
 
-  // Hard reload to reset React filter state between categories
   await page.goto(cfg.SEARCH_URL, {
     waitUntil: 'domcontentloaded',
     timeout:   cfg.NAV_TIMEOUT,
   });
 
-  // Wait for React #root and interactive buttons to mount
   await page.waitForFunction(() => {
     const root = document.querySelector('#root');
     return root && root.children.length > 0 && document.querySelectorAll('button').length > 0;
@@ -20,7 +18,6 @@ export async function runMemberSearch(page, countryName, categoryName) {
 
   await page.waitForTimeout(1500);
 
-  // Open Filter panel
   const filterClicked = await clickFilterButton(page);
   if (!filterClicked) {
     await saveDebugScreenshot(page, 'filter_fail');
@@ -28,12 +25,10 @@ export async function runMemberSearch(page, countryName, categoryName) {
   }
   await page.waitForTimeout(1000);
 
-  // Set Country (handles both <input> autocomplete and <div role="combobox"> MUI Select)
   console.log(`[Search] Setting Country = ${countryName}`);
   await setComboBoxOrSelect(page, 'Select Country', countryName.trim(), true);
   await page.waitForTimeout(800);
 
-  // Select Category using the exact parent + sub-category from Category_Country.xlsx
   console.log(`[Search] Setting Category = ${categoryName}`);
   const catClicked = await selectCategoryFromExcel(page, categoryName);
   if (!catClicked) {
@@ -44,7 +39,6 @@ export async function runMemberSearch(page, countryName, categoryName) {
   }
   await page.waitForTimeout(800);
 
-  // Click Search Members
   await clickSearchMembersButton(page);
   console.log('[Search] Waiting for results...');
 
@@ -52,33 +46,22 @@ export async function runMemberSearch(page, countryName, categoryName) {
     .catch(() => console.warn('[Search] "Search Results" header not found — continuing anyway'));
   await page.waitForTimeout(cfg.WAIT_AFTER_SEARCH || 4000);
 
-  // Scroll AND harvest incrementally so virtualized rows (>20) are never lost
   const members = await scrollAndHarvestMembers(page);
   console.log(`[Search] Total unique members harvested: ${members.length}`);
   return members;
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-//  Parse Excel category "Parent (SubCategory)" and match BNI's 2-line option
-// ─────────────────────────────────────────────────────────────────────────────
 function parseExcelCategory(categoryName) {
   const match = categoryName.match(/^(.*?)\s*\(([^)]+)\)\s*$/);
   if (match) {
-    return {
-      parent: match[1].trim(),
-      child:  match[2].trim(),
-    };
+    return { parent: match[1].trim(), child: match[2].trim() };
   }
-  return {
-    parent: '',
-    child:  categoryName.trim(),
-  };
+  return { parent: '', child: categoryName.trim() };
 }
 
 async function selectCategoryFromExcel(page, categoryName) {
   const { parent, child } = parseExcelCategory(categoryName);
 
-  // Attempt 1: Type the exact sub-category from Excel (e.g. "Event Planner", "Hotel", "Gifts")
   await setComboBoxOrSelect(page, 'Search Category', child, false);
   await page.waitForTimeout(1200);
 
@@ -86,7 +69,6 @@ async function selectCategoryFromExcel(page, categoryName) {
     return true;
   }
 
-  // Attempt 2: If sub-category search returned no match and parent exists, search by parent
   if (parent) {
     console.log(`[Search] Retrying category lookup using parent: "${parent}"`);
     await setComboBoxOrSelect(page, 'Search Category', parent, false);
@@ -109,7 +91,6 @@ async function matchAndClickTwoLineOption(page, excelParent, excelChild, fullCat
     return false;
   }
 
-  // Read innerText of every visible option (preserves newline between Parent & Child lines)
   const rawOptions = [];
   for (let i = 0; i < count; i++) {
     const txt = await optionLocator.nth(i).innerText().catch(() => '');
@@ -128,9 +109,6 @@ async function matchAndClickTwoLineOption(page, excelParent, excelChild, fullCat
     const raw = rawOptions[i];
     if (!raw) continue;
 
-    // BNI renders options as two lines:
-    //   Line 1: "Event & Business Service"
-    //   Line 2: "Event Planner"
     const lines = raw.split(/\r?\n|>/).map(l => l.trim()).filter(Boolean);
     const optParent = lines.length >= 2 ? normalize(lines[0]) : '';
     const optChild  = normalize(lines[lines.length - 1]);
@@ -138,9 +116,9 @@ async function matchAndClickTwoLineOption(page, excelParent, excelChild, fullCat
 
     let score = 0;
     if (targetParent && optParent === targetParent && optChild === targetChild) {
-      score = 1000; // Exact match on BOTH parent and sub-category
+      score = 1000;
     } else if (optChild === targetChild) {
-      score = 900;  // Exact match on sub-category ("events" !== "corporate events")
+      score = 900;
     } else if (optFull === targetFull) {
       score = 850;
     } else if (optChild.includes(targetChild) && targetChild.length > 4) {
@@ -167,9 +145,6 @@ async function matchAndClickTwoLineOption(page, excelParent, excelChild, fullCat
   return true;
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-//  Click Filter button
-// ─────────────────────────────────────────────────────────────────────────────
 async function clickFilterButton(page) {
   const alreadyOpen = await page.locator('[role="combobox"]').first()
     .isVisible({ timeout: 1000 }).catch(() => false);
@@ -218,9 +193,6 @@ async function clickFilterButton(page) {
   return false;
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-//  Handles BOTH <input> (MuiAutocomplete) and <div role="combobox"> (MuiSelect)
-// ─────────────────────────────────────────────────────────────────────────────
 async function setComboBoxOrSelect(page, labelText, value, autoSelectOption = false) {
   const selectors = [
     `[role="combobox"][aria-label*="${labelText}" i]`,
@@ -283,9 +255,6 @@ async function clickExactOrBestOption(page, targetText) {
   throw new Error(`[Search] Option "${clean}" not found in dropdown`);
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-//  Click Search Members button
-// ─────────────────────────────────────────────────────────────────────────────
 async function clickSearchMembersButton(page) {
   const strategies = [
     () => page.getByRole('button', { name: /Search Members/i }).first().click({ timeout: 8000 }),
@@ -308,136 +277,161 @@ async function clickSearchMembersButton(page) {
 }
 
 // ─────────────────────────────────────────────────────────────────────────────
-//  Scroll AND incrementally harvest visible rows at every step (>20 rows)
+//  Network-aware incremental scroll & harvest (reliable in headless mode)
 // ─────────────────────────────────────────────────────────────────────────────
 async function scrollAndHarvestMembers(page) {
   const harvested = new Map();
+  let inFlightApi = 0;
 
-  const harvestNow = async () => {
-    const batch = await extractVisibleMembers(page);
-    let newlyAdded = 0;
-    for (const m of batch) {
-      const key = m.profileUrl
-        ? m.profileUrl.toLowerCase()
-        : `${m.Name.toLowerCase()}|${m.Chapter.toLowerCase()}|${m.Company.toLowerCase()}`;
-      if (!harvested.has(key)) {
-        harvested.set(key, m);
-        newlyAdded++;
-      }
+  const onReq = (req) => {
+    if (['fetch', 'xhr'].includes(req.resourceType())) inFlightApi++;
+  };
+  const onDone = (req) => {
+    if (['fetch', 'xhr'].includes(req.resourceType())) {
+      inFlightApi = Math.max(0, inFlightApi - 1);
     }
-    return newlyAdded;
   };
 
-  const expectedTotal = await page.evaluate(() => {
-    const text = document.body?.innerText || '';
-    const m = text.match(/Search Results\s*\((\d+)\)/i) || text.match(/\b\d+\s*[-–]\s*\d+\s+of\s+(\d+)/i);
-    return m ? parseInt(m[1], 10) : null;
-  });
-  if (expectedTotal) {
-    console.log(`[Search] UI reports ${expectedTotal} total results.`);
-  }
+  page.on('request', onReq);
+  page.on('requestfinished', onDone);
+  page.on('requestfailed', onDone);
 
-  await harvestNow();
-  console.log(`[Scroll] Initial visible members harvested: ${harvested.size}`);
+  try {
+    const harvestNow = async () => {
+      const batch = await extractVisibleMembers(page);
+      let newlyAdded = 0;
+      for (const m of batch) {
+        const key = m.profileUrl
+          ? m.profileUrl.toLowerCase()
+          : `${m.Name.toLowerCase()}|${m.Chapter.toLowerCase()}|${m.Company.toLowerCase()}`;
+        if (!harvested.has(key)) {
+          harvested.set(key, m);
+          newlyAdded++;
+        }
+      }
+      return newlyAdded;
+    };
 
-  const resultsBox = await page.locator('text=/Search Results/i').first()
-    .boundingBox().catch(() => null);
-  const wheelX = resultsBox ? resultsBox.x + Math.max(200, resultsBox.width / 2) : 640;
-  const wheelY = resultsBox ? Math.min(resultsBox.y + 180, 500) : 400;
-  await page.mouse.move(wheelX, wheelY);
-
-  let staleRounds = 0;
-  let step        = 0;
-  const MAX_STEPS = 400;
-  const MAX_STALE = 6;
-
-  while (staleRounds < MAX_STALE && step < MAX_STEPS) {
-    step++;
-
-    if (expectedTotal && harvested.size >= expectedTotal) {
-      console.log(`[Scroll] Reached expected total (${harvested.size}/${expectedTotal}).`);
-      break;
+    const expectedTotal = await page.evaluate(() => {
+      const text = document.body?.innerText || '';
+      const m = text.match(/Search Results\s*\((\d+)\)/i) || text.match(/\b\d+\s*[-–]\s*\d+\s+of\s+(\d+)/i);
+      return m ? parseInt(m[1], 10) : null;
+    });
+    if (expectedTotal) {
+      console.log(`[Search] UI reports ${expectedTotal} total results.`);
     }
 
-    const loadMoreBtn = page.locator(
-      'button:has-text("Load More"), button:has-text("Show More"), button:has-text("View More")'
-    ).first();
-    if (await loadMoreBtn.isVisible({ timeout: 300 }).catch(() => false)) {
-      await loadMoreBtn.click().catch(() => {});
-      await page.waitForTimeout(1500);
-      const added = await harvestNow();
-      console.log(`[Scroll] Clicked Load More → total harvested: ${harvested.size} (+${added})`);
-      staleRounds = added > 0 ? 0 : staleRounds + 1;
-      continue;
-    }
+    await harvestNow();
+    console.log(`[Scroll] Initial visible members harvested: ${harvested.size}`);
 
-    const scrollState = await page.evaluate(() => {
-      const candidates = [...document.querySelectorAll('*')].filter(el => {
-        if (el.scrollHeight <= el.clientHeight + 20) return false;
-        const style = window.getComputedStyle(el);
-        if (style.display === 'none' || style.visibility === 'hidden') return false;
-        return el.querySelectorAll('a, [role="row"], tr').length >= 3;
+    const resultsBox = await page.locator('text=/Search Results/i').first()
+      .boundingBox().catch(() => null);
+    const wheelX = resultsBox ? resultsBox.x + Math.max(200, resultsBox.width / 2) : 640;
+    const wheelY = resultsBox ? Math.min(resultsBox.y + 180, 500) : 400;
+    await page.mouse.move(wheelX, wheelY);
+
+    let staleRounds = 0;
+    let step        = 0;
+    const MAX_STEPS = 400;
+    const MAX_STALE = 6;
+
+    while (staleRounds < MAX_STALE && step < MAX_STEPS) {
+      step++;
+
+      if (expectedTotal && harvested.size >= expectedTotal) {
+        console.log(`[Scroll] Reached expected total (${harvested.size}/${expectedTotal}).`);
+        break;
+      }
+
+      const loadMoreBtn = page.locator(
+        'button:has-text("Load More"), button:has-text("Show More"), button:has-text("View More")'
+      ).first();
+      if (await loadMoreBtn.isVisible({ timeout: 300 }).catch(() => false)) {
+        await loadMoreBtn.click().catch(() => {});
+        await page.waitForTimeout(1500);
+        const added = await harvestNow();
+        console.log(`[Scroll] Clicked Load More → total harvested: ${harvested.size} (+${added})`);
+        staleRounds = added > 0 ? 0 : staleRounds + 1;
+        continue;
+      }
+
+      const scrollState = await page.evaluate(() => {
+        const candidates = [...document.querySelectorAll('*')].filter(el => {
+          if (el.scrollHeight <= el.clientHeight + 20) return false;
+          const style = window.getComputedStyle(el);
+          if (style.display === 'none' || style.visibility === 'hidden') return false;
+          return el.querySelectorAll('a, [role="row"], tr').length >= 3;
+        });
+
+        candidates.sort((a, b) => (b.scrollHeight - b.clientHeight) - (a.scrollHeight - a.clientHeight));
+
+        let movedContainer = false;
+        for (const el of candidates.slice(0, 3)) {
+          const before = el.scrollTop;
+          const delta  = Math.max(350, Math.floor(el.clientHeight * 0.7));
+          el.scrollTop = before + delta;
+          el.dispatchEvent(new Event('scroll', { bubbles: true }));
+          if (el.scrollTop > before) movedContainer = true;
+        }
+
+        const doc = document.scrollingElement || document.documentElement;
+        const winBefore = doc.scrollTop;
+        window.scrollBy(0, 500);
+        const movedWindow = doc.scrollTop > winBefore;
+
+        return { moved: movedContainer || movedWindow };
       });
 
-      candidates.sort((a, b) => (b.scrollHeight - b.clientHeight) - (a.scrollHeight - a.clientHeight));
+      await page.mouse.wheel(0, 450);
+      await page.waitForTimeout(900);
 
-      let movedContainer = false;
-      for (const el of candidates.slice(0, 3)) {
-        const before = el.scrollTop;
-        const delta  = Math.max(350, Math.floor(el.clientHeight * 0.7));
-        el.scrollTop = before + delta;
-        el.dispatchEvent(new Event('scroll', { bubbles: true }));
-        if (el.scrollTop > before) movedContainer = true;
+      // If an API request is still fetching rows 21+, wait for it before evaluating
+      if (inFlightApi > 0) {
+        const deadline = Date.now() + 6000;
+        while (inFlightApi > 0 && Date.now() < deadline) {
+          await page.waitForTimeout(300);
+        }
+        await page.waitForTimeout(400);
       }
 
-      const doc = document.scrollingElement || document.documentElement;
-      const winBefore = doc.scrollTop;
-      window.scrollBy(0, 500);
-      const movedWindow = doc.scrollTop > winBefore;
+      const newlyAdded = await harvestNow();
 
-      return { moved: movedContainer || movedWindow };
-    });
+      if (newlyAdded > 0 || scrollState.moved) {
+        staleRounds = 0;
+        if (newlyAdded > 0 || step % 5 === 0) {
+          console.log(
+            `[Scroll] Step ${step} | Harvested: ${harvested.size}` +
+            `${expectedTotal ? `/${expectedTotal}` : ''} (+${newlyAdded})`
+          );
+        }
+      } else {
+        staleRounds++;
+        console.log(`[Scroll] Step ${step} — no new rows or scroll movement (${staleRounds}/${MAX_STALE})`);
 
-    await page.mouse.wheel(0, 450);
-    await page.waitForTimeout(900);
-
-    const newlyAdded = await harvestNow();
-
-    if (newlyAdded > 0 || scrollState.moved) {
-      staleRounds = 0;
-      if (newlyAdded > 0 || step % 5 === 0) {
-        console.log(
-          `[Scroll] Step ${step} | Harvested: ${harvested.size}` +
-          `${expectedTotal ? `/${expectedTotal}` : ''} (+${newlyAdded})`
-        );
-      }
-    } else {
-      staleRounds++;
-      console.log(`[Scroll] Step ${step} — no new rows or scroll movement (${staleRounds}/${MAX_STALE})`);
-
-      if (staleRounds === 3) {
-        await page.mouse.wheel(0, -300);
-        await page.waitForTimeout(500);
-        await page.mouse.wheel(0, 800);
-        await page.waitForTimeout(2500);
-        const nudgeAdded = await harvestNow();
-        if (nudgeAdded > 0) {
-          staleRounds = 0;
-          console.log(`[Scroll] Nudge unlocked +${nudgeAdded} rows (total: ${harvested.size})`);
+        if (staleRounds === 3) {
+          await page.mouse.wheel(0, -300);
+          await page.waitForTimeout(500);
+          await page.mouse.wheel(0, 800);
+          await page.waitForTimeout(2500);
+          const nudgeAdded = await harvestNow();
+          if (nudgeAdded > 0) {
+            staleRounds = 0;
+            console.log(`[Scroll] Nudge unlocked +${nudgeAdded} rows (total: ${harvested.size})`);
+          }
         }
       }
     }
+
+    await page.waitForTimeout(1000);
+    await harvestNow();
+    return [...harvested.values()];
+  } finally {
+    page.off('request', onReq);
+    page.off('requestfinished', onDone);
+    page.off('requestfailed', onDone);
   }
-
-  await page.waitForTimeout(1000);
-  await harvestNow();
-
-  return [...harvested.values()];
 }
 
-// ─────────────────────────────────────────────────────────────────────────────
-//  Extract currently rendered member rows from DOM
-// ─────────────────────────────────────────────────────────────────────────────
 async function extractVisibleMembers(page) {
   const BASE = 'https://www.bniconnectglobal.com';
 

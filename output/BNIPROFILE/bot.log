@@ -1,0 +1,1197 @@
+[2026-12-08T12:49:30.104Z] [INFO] ═══════════════════════════════════════════
+[2026-12-08T12:49:30.115Z] [INFO]   BNI BOT  –  Multi-Country Edition
+[2026-12-08T12:49:30.115Z] [INFO]   Window: BACKGROUND (Headless 1920x1080)
+[2026-12-08T12:49:30.115Z] [INFO]   Mode:   RESUME (preserve existing rows)
+[2026-12-08T12:49:30.115Z] [INFO] ═══════════════════════════════════════════
+
+[2026-12-08T12:49:30.163Z] [INFO] [Main] 1 countries to process.
+
+[2026-12-08T12:49:30.872Z] [INFO] [Login] Navigating to login page...
+[2026-12-08T12:49:41.070Z] [INFO] [Login] Login verified. URL: https://www.bniconnectglobal.com/web/dashboard
+[2026-12-08T12:49:41.070Z] [INFO] 
+════════════════════════════════════════════════════════════
+[2026-12-08T12:49:41.070Z] [INFO] [Country] India  (5 categories)
+[2026-12-08T12:49:41.070Z] [INFO] ════════════════════════════════════════════════════════════
+[2026-12-08T12:49:41.274Z] [INFO] [Excel] Ready 5-sheet workbook: C:\Users\Akash\OneDrive - dextero.in\BNI\output\BNIPROFILE\India.xlsx
+[2026-12-08T12:49:41.275Z] [INFO] 
+────────────────────────────────────────────────────────────
+[2026-12-08T12:49:41.275Z] [INFO] [Category 1/5] Event & Business Service (Hotel)
+[2026-12-08T12:49:41.275Z] [INFO] ────────────────────────────────────────────────────────────
+[2026-12-08T12:49:41.275Z] [INFO] [Search] Country="India"  Category="Event & Business Service (Hotel)"
+[2026-12-08T12:49:44.660Z] [INFO] [Search] Filter opened via strategy 1
+[2026-12-08T12:49:45.668Z] [INFO] [Search] Setting Country = India
+[2026-12-08T12:49:47.771Z] [INFO] [Search] Setting Category = Event & Business Service (Hotel)
+[2026-12-08T12:49:50.246Z] [INFO] [Search] Selected option [0]: "Event & Business Service > Hotel" (score=1000)
+[2026-12-08T12:49:51.098Z] [INFO] [Search] Waiting for results...
+[2026-12-08T12:49:56.127Z] [INFO] [Scroll] Initial visible members harvested: 20
+[2026-12-08T12:49:58.722Z] [INFO] [Scroll] Step 2 | Harvested: 40 (+20)
+[2026-12-08T12:49:59.645Z] [INFO] [Scroll] Step 3 — no new rows or scroll movement (1/6)
+[2026-12-08T12:50:00.582Z] [INFO] [Scroll] Step 4 — no new rows or scroll movement (2/6)
+[2026-12-08T12:50:01.511Z] [INFO] [Scroll] Step 5 — no new rows or scroll movement (3/6)
+[2026-12-08T12:50:04.558Z] [INFO] [Scroll] Nudge unlocked +20 rows (total: 60)
+[2026-12-08T12:50:05.491Z] [INFO] [Scroll] Step 6 — no new rows or scroll movement (1/6)
+[2026-12-08T12:50:06.425Z] [INFO] [Scroll] Step 7 — no new rows or scroll movement (2/6)
+[2026-12-08T12:50:07.359Z] [INFO] [Scroll] Step 8 — no new rows or scroll movement (3/6)
+[2026-12-08T12:50:10.383Z] [INFO] [Scroll] Nudge unlocked +20 rows (total: 80)
+[2026-12-08T12:50:11.314Z] [INFO] [Scroll] Step 9 — no new rows or scroll movement (1/6)
+[2026-12-08T12:50:12.248Z] [INFO] [Scroll] Step 10 — no new rows or scroll movement (2/6)
+[2026-12-08T12:50:13.183Z] [INFO] [Scroll] Step 11 — no new rows or scroll movement (3/6)
+[2026-12-08T12:50:16.220Z] [INFO] [Scroll] Nudge unlocked +20 rows (total: 100)
+[2026-12-08T12:50:17.168Z] [INFO] [Scroll] Step 12 — no new rows or scroll movement (1/6)
+[2026-12-08T12:50:18.115Z] [INFO] [Scroll] Step 13 — no new rows or scroll movement (2/6)
+[2026-12-08T12:50:19.061Z] [INFO] [Scroll] Step 14 — no new rows or scroll movement (3/6)
+[2026-12-08T12:50:22.100Z] [INFO] [Scroll] Nudge unlocked +20 rows (total: 120)
+[2026-12-08T12:50:23.048Z] [INFO] [Scroll] Step 15 — no new rows or scroll movement (1/6)
+[2026-12-08T12:50:23.996Z] [INFO] [Scroll] Step 16 — no new rows or scroll movement (2/6)
+[2026-12-08T12:50:24.941Z] [INFO] [Scroll] Step 17 — no new rows or scroll movement (3/6)
+[2026-12-08T12:50:27.979Z] [INFO] [Scroll] Nudge unlocked +20 rows (total: 140)
+[2026-12-08T12:50:28.921Z] [INFO] [Scroll] Step 18 — no new rows or scroll movement (1/6)
+[2026-12-08T12:50:29.858Z] [INFO] [Scroll] Step 19 — no new rows or scroll movement (2/6)
+[2026-12-08T12:50:30.792Z] [INFO] [Scroll] Step 20 — no new rows or scroll movement (3/6)
+[2026-12-08T12:50:33.837Z] [INFO] [Scroll] Nudge unlocked +20 rows (total: 160)
+[2026-12-08T12:50:34.780Z] [INFO] [Scroll] Step 21 — no new rows or scroll movement (1/6)
+[2026-12-08T12:50:35.723Z] [INFO] [Scroll] Step 22 — no new rows or scroll movement (2/6)
+[2026-12-08T12:50:36.657Z] [INFO] [Scroll] Step 23 — no new rows or scroll movement (3/6)
+[2026-12-08T12:50:39.694Z] [INFO] [Scroll] Nudge unlocked +20 rows (total: 180)
+[2026-12-08T12:50:40.641Z] [INFO] [Scroll] Step 24 — no new rows or scroll movement (1/6)
+[2026-12-08T12:50:41.593Z] [INFO] [Scroll] Step 25 — no new rows or scroll movement (2/6)
+[2026-12-08T12:50:42.543Z] [INFO] [Scroll] Step 26 — no new rows or scroll movement (3/6)
+[2026-12-08T12:50:45.580Z] [INFO] [Scroll] Nudge unlocked +20 rows (total: 200)
+[2026-12-08T12:50:46.531Z] [INFO] [Scroll] Step 27 — no new rows or scroll movement (1/6)
+[2026-12-08T12:50:47.470Z] [INFO] [Scroll] Step 28 — no new rows or scroll movement (2/6)
+[2026-12-08T12:50:48.420Z] [INFO] [Scroll] Step 29 — no new rows or scroll movement (3/6)
+[2026-12-08T12:50:51.463Z] [INFO] [Scroll] Nudge unlocked +20 rows (total: 220)
+[2026-12-08T12:50:52.411Z] [INFO] [Scroll] Step 30 — no new rows or scroll movement (1/6)
+[2026-12-08T12:50:53.355Z] [INFO] [Scroll] Step 31 — no new rows or scroll movement (2/6)
+[2026-12-08T12:50:54.309Z] [INFO] [Scroll] Step 32 — no new rows or scroll movement (3/6)
+[2026-12-08T12:50:57.346Z] [INFO] [Scroll] Nudge unlocked +20 rows (total: 240)
+[2026-12-08T12:50:58.310Z] [INFO] [Scroll] Step 33 — no new rows or scroll movement (1/6)
+[2026-12-08T12:50:59.266Z] [INFO] [Scroll] Step 34 — no new rows or scroll movement (2/6)
+[2026-12-08T12:51:00.231Z] [INFO] [Scroll] Step 35 — no new rows or scroll movement (3/6)
+[2026-12-08T12:51:03.266Z] [INFO] [Scroll] Nudge unlocked +20 rows (total: 260)
+[2026-12-08T12:51:04.216Z] [INFO] [Scroll] Step 36 — no new rows or scroll movement (1/6)
+[2026-12-08T12:51:05.172Z] [INFO] [Scroll] Step 37 — no new rows or scroll movement (2/6)
+[2026-12-08T12:51:06.117Z] [INFO] [Scroll] Step 38 — no new rows or scroll movement (3/6)
+[2026-12-08T12:51:09.162Z] [INFO] [Scroll] Nudge unlocked +20 rows (total: 280)
+[2026-12-08T12:51:10.124Z] [INFO] [Scroll] Step 39 — no new rows or scroll movement (1/6)
+[2026-12-08T12:51:11.068Z] [INFO] [Scroll] Step 40 — no new rows or scroll movement (2/6)
+[2026-12-08T12:51:12.013Z] [INFO] [Scroll] Step 41 — no new rows or scroll movement (3/6)
+[2026-12-08T12:51:15.051Z] [INFO] [Scroll] Nudge unlocked +20 rows (total: 300)
+[2026-12-08T12:51:15.999Z] [INFO] [Scroll] Step 42 — no new rows or scroll movement (1/6)
+[2026-12-08T12:51:16.950Z] [INFO] [Scroll] Step 43 — no new rows or scroll movement (2/6)
+[2026-12-08T12:51:17.903Z] [INFO] [Scroll] Step 44 — no new rows or scroll movement (3/6)
+[2026-12-08T12:51:20.942Z] [INFO] [Scroll] Nudge unlocked +20 rows (total: 320)
+[2026-12-08T12:51:21.910Z] [INFO] [Scroll] Step 45 — no new rows or scroll movement (1/6)
+[2026-12-08T12:51:22.871Z] [INFO] [Scroll] Step 46 — no new rows or scroll movement (2/6)
+[2026-12-08T12:51:23.834Z] [INFO] [Scroll] Step 47 — no new rows or scroll movement (3/6)
+[2026-12-08T12:51:26.879Z] [INFO] [Scroll] Nudge unlocked +20 rows (total: 340)
+[2026-12-08T12:51:27.840Z] [INFO] [Scroll] Step 48 — no new rows or scroll movement (1/6)
+[2026-12-08T12:51:28.799Z] [INFO] [Scroll] Step 49 — no new rows or scroll movement (2/6)
+[2026-12-08T12:51:29.749Z] [INFO] [Scroll] Step 50 — no new rows or scroll movement (3/6)
+[2026-12-08T12:51:32.831Z] [INFO] [Scroll] Nudge unlocked +11 rows (total: 351)
+[2026-12-08T12:51:33.817Z] [INFO] [Scroll] Step 51 — no new rows or scroll movement (1/6)
+[2026-12-08T12:51:34.795Z] [INFO] [Scroll] Step 52 — no new rows or scroll movement (2/6)
+[2026-12-08T12:51:35.754Z] [INFO] [Scroll] Step 53 — no new rows or scroll movement (3/6)
+[2026-12-08T12:51:39.760Z] [INFO] [Scroll] Step 54 — no new rows or scroll movement (4/6)
+[2026-12-08T12:51:40.710Z] [INFO] [Scroll] Step 55 — no new rows or scroll movement (5/6)
+[2026-12-08T12:51:41.655Z] [INFO] [Scroll] Step 56 — no new rows or scroll movement (6/6)
+[2026-12-08T12:51:42.700Z] [INFO] [Search] Total unique members harvested: 351
+[2026-12-08T12:51:42.701Z] [INFO] [Category] Found 351 members.
+[2026-12-08T12:51:42.701Z] [INFO] [Output] Writing 351 members to sheet "Event & Business Service (Hotel"
+[2026-12-08T12:51:42.819Z] [INFO] [Excel] Sheet "Event & Business Service (Hotel": 0 added, 351 duplicates skipped
+[2026-12-08T12:51:42.872Z] [INFO]   [Skip] Already processed: "Aaron Gomes"
+[2026-12-08T12:51:42.963Z] [INFO]   [Skip] Already processed: "ABDUL JABBAR PP"
+[2026-12-08T12:51:42.986Z] [INFO]   [Skip] Already processed: "Abhanshu Kejriwal"
+[2026-12-08T12:51:43.006Z] [INFO]   [Skip] Already processed: "Abhijit Singh"
+[2026-12-08T12:51:43.030Z] [INFO]   [Skip] Already processed: "ABHINANDAN KHUNTIA"
+[2026-12-08T12:51:43.052Z] [INFO]   [Skip] Already processed: "Abhishek Patro"
+[2026-12-08T12:51:43.105Z] [INFO]   [Skip] Already processed: "Abhishek Sharma"
+[2026-12-08T12:51:43.127Z] [INFO]   [Skip] Already processed: "Abilash NS"
+[2026-12-08T12:51:43.150Z] [INFO]   [Skip] Already processed: "ADVAITH SRIVATSA M R"
+[2026-12-08T12:51:43.169Z] [INFO] 
+  [10/351] "AHAMMED SHAJAHAN"
+[2026-12-08T12:51:43.169Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2206049
+[2026-12-08T12:51:43.169Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2206049
+[2026-12-08T12:51:44.401Z] [INFO] [Profile] Scraping...
+[2026-12-08T12:51:49.944Z] [INFO] [Profile] Extracted 159 scoped chars
+[2026-12-08T12:51:49.945Z] [INFO]   Email:   Not Found
+[2026-12-08T12:51:49.945Z] [INFO]   Email2:  —
+[2026-12-08T12:51:49.945Z] [INFO]   Phone:   Not Found
+[2026-12-08T12:51:49.945Z] [INFO]   Phone2:  —
+[2026-12-08T12:51:49.945Z] [INFO]   Website: https://www.fortview.in/
+[2026-12-08T12:51:50.061Z] [INFO] [Excel] Row 11 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T12:51:50.097Z] [INFO] 
+  [11/351] "AJAY DASMOHAPATRA"
+[2026-12-08T12:51:50.098Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2483076
+[2026-12-08T12:51:50.098Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2483076
+[2026-12-08T12:51:50.939Z] [INFO] [Profile] Scraping...
+[2026-12-08T12:51:56.490Z] [INFO] [Profile] Extracted 676 scoped chars
+[2026-12-08T12:51:56.491Z] [INFO]   Email:   Not Found
+[2026-12-08T12:51:56.491Z] [INFO]   Email2:  —
+[2026-12-08T12:51:56.491Z] [INFO]   Phone:   Not Found
+[2026-12-08T12:51:56.491Z] [INFO]   Phone2:  —
+[2026-12-08T12:51:56.491Z] [INFO]   Website: Not Found
+[2026-12-08T12:51:56.500Z] [INFO]   [NoData] No contact info for "AJAY DASMOHAPATRA" — row marked NoData
+[2026-12-08T12:51:56.595Z] [INFO] 
+  [12/351] "Ajay Rajeev"
+[2026-12-08T12:51:56.595Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2234352
+[2026-12-08T12:51:56.595Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2234352
+[2026-12-08T12:51:57.188Z] [INFO] [Profile] Scraping...
+[2026-12-08T12:52:02.720Z] [INFO] [Profile] Extracted 2167 scoped chars
+[2026-12-08T12:52:02.721Z] [INFO]   Email:   info@seapalace.info
+[2026-12-08T12:52:02.721Z] [INFO]   Email2:  —
+[2026-12-08T12:52:02.721Z] [INFO]   Phone:   +918606380008
+[2026-12-08T12:52:02.721Z] [INFO]   Phone2:  +918891641384
+[2026-12-08T12:52:02.721Z] [INFO]   Website: Not Found
+[2026-12-08T12:52:02.798Z] [INFO] [Excel] Row 13 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T12:52:02.832Z] [INFO] 
+  [13/351] "Ajay Sohal"
+[2026-12-08T12:52:02.832Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2339100
+[2026-12-08T12:52:02.832Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2339100
+[2026-12-08T12:52:03.456Z] [INFO] [Profile] Scraping...
+[2026-12-08T12:52:09.002Z] [INFO] [Profile] Extracted 2431 scoped chars
+[2026-12-08T12:52:09.003Z] [INFO]   Email:   Not Found
+[2026-12-08T12:52:09.003Z] [INFO]   Email2:  —
+[2026-12-08T12:52:09.003Z] [INFO]   Phone:   Not Found
+[2026-12-08T12:52:09.003Z] [INFO]   Phone2:  —
+[2026-12-08T12:52:09.004Z] [INFO]   Website: https://www.vivaanstays.com/
+[2026-12-08T12:52:09.076Z] [INFO] [Excel] Row 14 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T12:52:09.104Z] [INFO] 
+  [14/351] "Ajit Singh Lamba"
+[2026-12-08T12:52:09.104Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1193209
+[2026-12-08T12:52:09.105Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1193209
+[2026-12-08T12:52:09.711Z] [INFO] [Profile] Scraping...
+[2026-12-08T12:52:15.250Z] [INFO] [Profile] Extracted 778 scoped chars
+[2026-12-08T12:52:15.250Z] [INFO]   Email:   Not Found
+[2026-12-08T12:52:15.250Z] [INFO]   Email2:  —
+[2026-12-08T12:52:15.250Z] [INFO]   Phone:   Not Found
+[2026-12-08T12:52:15.250Z] [INFO]   Phone2:  —
+[2026-12-08T12:52:15.250Z] [INFO]   Website: http://www.hotelsuryagrand.in
+[2026-12-08T12:52:15.330Z] [INFO] [Excel] Row 15 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T12:52:15.360Z] [INFO] 
+  [15/351] "Ajo Augustine"
+[2026-12-08T12:52:15.360Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1763965
+[2026-12-08T12:52:15.360Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1763965
+[2026-12-08T12:52:16.081Z] [INFO] [Profile] Scraping...
+[2026-12-08T12:52:21.620Z] [INFO] [Profile] Extracted 65 scoped chars
+[2026-12-08T12:52:21.621Z] [INFO]   Email:   ajoedasseriyil@gmail.com
+[2026-12-08T12:52:21.621Z] [INFO]   Email2:  —
+[2026-12-08T12:52:21.621Z] [INFO]   Phone:   Not Found
+[2026-12-08T12:52:21.621Z] [INFO]   Phone2:  —
+[2026-12-08T12:52:21.621Z] [INFO]   Website: http://www.rydgesinn.com
+[2026-12-08T12:52:21.699Z] [INFO] [Excel] Row 16 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T12:52:21.729Z] [INFO] 
+  [16/351] "Akshay Jain"
+[2026-12-08T12:52:21.729Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2165437
+[2026-12-08T12:52:21.729Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2165437
+[2026-12-08T12:52:22.476Z] [INFO] [Profile] Scraping...
+[2026-12-08T12:52:28.031Z] [INFO] [Profile] Extracted 159 scoped chars
+[2026-12-08T12:52:28.031Z] [INFO]   Email:   2175akshay@gmail.com
+[2026-12-08T12:52:28.031Z] [INFO]   Email2:  —
+[2026-12-08T12:52:28.032Z] [INFO]   Phone:   Not Found
+[2026-12-08T12:52:28.032Z] [INFO]   Phone2:  —
+[2026-12-08T12:52:28.032Z] [INFO]   Website: http://www.hotelolivegreens.com
+[2026-12-08T12:52:28.113Z] [INFO] [Excel] Row 17 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T12:52:28.139Z] [INFO] 
+  [17/351] "Akshay Kodwani"
+[2026-12-08T12:52:28.139Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2068014
+[2026-12-08T12:52:28.139Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2068014
+[2026-12-08T12:52:28.894Z] [INFO] [Profile] Scraping...
+[2026-12-08T12:52:34.445Z] [INFO] [Profile] Extracted 1277 scoped chars
+[2026-12-08T12:52:34.445Z] [INFO]   Email:   Not Found
+[2026-12-08T12:52:34.446Z] [INFO]   Email2:  —
+[2026-12-08T12:52:34.446Z] [INFO]   Phone:   Not Found
+[2026-12-08T12:52:34.446Z] [INFO]   Phone2:  —
+[2026-12-08T12:52:34.446Z] [INFO]   Website: Not Found
+[2026-12-08T12:52:34.455Z] [INFO]   [NoData] No contact info for "Akshay Kodwani" — row marked NoData
+[2026-12-08T12:52:34.545Z] [INFO] 
+  [18/351] "Alok Kumar Sahu"
+[2026-12-08T12:52:34.546Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2255772
+[2026-12-08T12:52:34.546Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2255772
+[2026-12-08T12:52:35.564Z] [INFO] [Profile] Scraping...
+[2026-12-08T12:52:41.119Z] [INFO] [Profile] Extracted 676 scoped chars
+[2026-12-08T12:52:41.119Z] [INFO]   Email:   Not Found
+[2026-12-08T12:52:41.119Z] [INFO]   Email2:  —
+[2026-12-08T12:52:41.119Z] [INFO]   Phone:   Not Found
+[2026-12-08T12:52:41.119Z] [INFO]   Phone2:  —
+[2026-12-08T12:52:41.119Z] [INFO]   Website: https://www.thearjunamanor.com
+[2026-12-08T12:52:41.201Z] [INFO] [Excel] Row 19 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T12:52:41.237Z] [INFO] 
+  [19/351] "Amarinder Singh Chopra"
+[2026-12-08T12:52:41.237Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2168085
+[2026-12-08T12:52:41.237Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2168085
+[2026-12-08T12:52:41.862Z] [INFO] [Profile] Scraping...
+[2026-12-08T12:52:47.410Z] [INFO] [Profile] Extracted 71 scoped chars
+[2026-12-08T12:52:47.410Z] [INFO]   Email:   aschopra@thekikarlodge.com
+[2026-12-08T12:52:47.410Z] [INFO]   Email2:  —
+[2026-12-08T12:52:47.410Z] [INFO]   Phone:   Not Found
+[2026-12-08T12:52:47.411Z] [INFO]   Phone2:  —
+[2026-12-08T12:52:47.411Z] [INFO]   Website: http://www.thekikarlodge.com
+[2026-12-08T12:52:47.482Z] [INFO] [Excel] Row 20 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T12:52:47.511Z] [INFO] 
+  [20/351] "Amit Bindal"
+[2026-12-08T12:52:47.512Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2423861
+[2026-12-08T12:52:47.512Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2423861
+[2026-12-08T12:52:48.121Z] [INFO] [Profile] Scraping...
+[2026-12-08T12:52:53.661Z] [INFO] [Profile] Extracted 105 scoped chars
+[2026-12-08T12:52:53.661Z] [INFO]   Email:   Lionamitbindal321f@gmail.com
+[2026-12-08T12:52:53.661Z] [INFO]   Email2:  —
+[2026-12-08T12:52:53.662Z] [INFO]   Phone:   Not Found
+[2026-12-08T12:52:53.662Z] [INFO]   Phone2:  —
+[2026-12-08T12:52:53.662Z] [INFO]   Website: http://Www.parashotel.com
+[2026-12-08T12:52:53.766Z] [INFO] [Excel] Row 21 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T12:52:53.820Z] [INFO] 
+  [21/351] "Amit Dhamdhere"
+[2026-12-08T12:52:53.820Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1827474
+[2026-12-08T12:52:53.820Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1827474
+[2026-12-08T12:52:54.463Z] [INFO] [Profile] Scraping...
+[2026-12-08T12:53:00.021Z] [INFO] [Profile] Extracted 210 scoped chars
+[2026-12-08T12:53:00.021Z] [INFO]   Email:   amit@arohasrushti.com
+[2026-12-08T12:53:00.021Z] [INFO]   Email2:  —
+[2026-12-08T12:53:00.021Z] [INFO]   Phone:   Not Found
+[2026-12-08T12:53:00.021Z] [INFO]   Phone2:  —
+[2026-12-08T12:53:00.021Z] [INFO]   Website: https://www.arohasrushti.com/
+[2026-12-08T12:53:00.116Z] [INFO] [Excel] Row 22 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T12:53:00.152Z] [INFO] 
+  [22/351] "Amit Kobat"
+[2026-12-08T12:53:00.152Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1823884
+[2026-12-08T12:53:00.152Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1823884
+[2026-12-08T12:53:00.775Z] [INFO] [Profile] Scraping...
+[2026-12-08T12:53:06.316Z] [INFO] [Profile] Extracted 132 scoped chars
+[2026-12-08T12:53:06.316Z] [INFO]   Email:   gm@astorkolkata.com
+[2026-12-08T12:53:06.317Z] [INFO]   Email2:  —
+[2026-12-08T12:53:06.317Z] [INFO]   Phone:   Not Found
+[2026-12-08T12:53:06.317Z] [INFO]   Phone2:  —
+[2026-12-08T12:53:06.317Z] [INFO]   Website: http://www.astorkolkata.com
+[2026-12-08T12:53:06.387Z] [INFO] [Excel] Row 23 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T12:53:06.419Z] [INFO] 
+  [23/351] "Amit Kokate"
+[2026-12-08T12:53:06.419Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2412552
+[2026-12-08T12:53:06.419Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2412552
+[2026-12-08T12:53:07.219Z] [INFO] [Profile] Scraping...
+[2026-12-08T12:53:12.765Z] [INFO] [Profile] Extracted 626 scoped chars
+[2026-12-08T12:53:12.765Z] [INFO]   Email:   Not Found
+[2026-12-08T12:53:12.765Z] [INFO]   Email2:  —
+[2026-12-08T12:53:12.765Z] [INFO]   Phone:   Not Found
+[2026-12-08T12:53:12.765Z] [INFO]   Phone2:  —
+[2026-12-08T12:53:12.766Z] [INFO]   Website: Not Found
+[2026-12-08T12:53:12.774Z] [INFO]   [NoData] No contact info for "Amit Kokate" — row marked NoData
+[2026-12-08T12:53:12.977Z] [INFO] 
+  [24/351] "Amit Mehrotra"
+[2026-12-08T12:53:12.977Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1857737
+[2026-12-08T12:53:12.977Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1857737
+[2026-12-08T12:53:13.603Z] [INFO] [Profile] Scraping...
+[2026-12-08T12:53:19.147Z] [INFO] [Profile] Extracted 1066 scoped chars
+[2026-12-08T12:53:19.147Z] [INFO]   Email:   Not Found
+[2026-12-08T12:53:19.147Z] [INFO]   Email2:  —
+[2026-12-08T12:53:19.147Z] [INFO]   Phone:   Not Found
+[2026-12-08T12:53:19.148Z] [INFO]   Phone2:  —
+[2026-12-08T12:53:19.148Z] [INFO]   Website: Not Found
+[2026-12-08T12:53:19.156Z] [INFO]   [NoData] No contact info for "Amit Mehrotra" — row marked NoData
+[2026-12-08T12:53:19.265Z] [INFO] 
+  [25/351] "Amit Minocha"
+[2026-12-08T12:53:19.265Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1791480
+[2026-12-08T12:53:19.265Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1791480
+[2026-12-08T12:53:19.873Z] [INFO] [Profile] Scraping...
+[2026-12-08T12:53:25.416Z] [INFO] [Profile] Extracted 68 scoped chars
+[2026-12-08T12:53:25.417Z] [INFO]   Email:   maldevtafarms@gmail.com
+[2026-12-08T12:53:25.417Z] [INFO]   Email2:  —
+[2026-12-08T12:53:25.417Z] [INFO]   Phone:   Not Found
+[2026-12-08T12:53:25.417Z] [INFO]   Phone2:  —
+[2026-12-08T12:53:25.417Z] [INFO]   Website: http://www.maldevtafarms.com
+[2026-12-08T12:53:25.495Z] [INFO] [Excel] Row 26 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T12:53:25.521Z] [INFO] 
+  [26/351] "Amit Patel"
+[2026-12-08T12:53:25.521Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1693531
+[2026-12-08T12:53:25.521Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1693531
+[2026-12-08T12:53:26.128Z] [INFO] [Profile] Scraping...
+[2026-12-08T12:53:31.664Z] [INFO] [Profile] Extracted 124 scoped chars
+[2026-12-08T12:53:31.665Z] [INFO]   Email:   Not Found
+[2026-12-08T12:53:31.665Z] [INFO]   Email2:  —
+[2026-12-08T12:53:31.665Z] [INFO]   Phone:   Not Found
+[2026-12-08T12:53:31.665Z] [INFO]   Phone2:  —
+[2026-12-08T12:53:31.665Z] [INFO]   Website: https://hotelh.in/
+[2026-12-08T12:53:31.744Z] [INFO] [Excel] Row 27 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T12:53:31.772Z] [INFO] 
+  [27/351] "Amit Singh"
+[2026-12-08T12:53:31.772Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2495787
+[2026-12-08T12:53:31.772Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2495787
+[2026-12-08T12:53:32.411Z] [INFO] [Profile] Scraping...
+[2026-12-08T12:53:37.952Z] [INFO] [Profile] Extracted 233 scoped chars
+[2026-12-08T12:53:37.952Z] [INFO]   Email:   Not Found
+[2026-12-08T12:53:37.952Z] [INFO]   Email2:  —
+[2026-12-08T12:53:37.953Z] [INFO]   Phone:   Not Found
+[2026-12-08T12:53:37.953Z] [INFO]   Phone2:  —
+[2026-12-08T12:53:37.953Z] [INFO]   Website: https://corbettregnumresort.com/
+[2026-12-08T12:53:38.026Z] [INFO] [Excel] Row 28 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T12:53:38.058Z] [INFO] 
+  [28/351] "Anand Chatterjee"
+[2026-12-08T12:53:38.058Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1087182
+[2026-12-08T12:53:38.058Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1087182
+[2026-12-08T12:53:38.694Z] [INFO] [Profile] Scraping...
+[2026-12-08T12:53:44.242Z] [INFO] [Profile] Extracted 247 scoped chars
+[2026-12-08T12:53:44.243Z] [INFO]   Email:   anandchatterjee@hotmail.com
+[2026-12-08T12:53:44.243Z] [INFO]   Email2:  —
+[2026-12-08T12:53:44.243Z] [INFO]   Phone:   Not Found
+[2026-12-08T12:53:44.243Z] [INFO]   Phone2:  —
+[2026-12-08T12:53:44.243Z] [INFO]   Website: http://www.planethollywoodgoa.com
+[2026-12-08T12:53:44.346Z] [INFO] [Excel] Row 29 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T12:53:44.388Z] [INFO] 
+  [29/351] "Anand Rampure Vittal Rao"
+[2026-12-08T12:53:44.389Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2390713
+[2026-12-08T12:53:44.389Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2390713
+[2026-12-08T12:53:45.203Z] [INFO] [Profile] Scraping...
+[2026-12-08T12:53:50.765Z] [INFO] [Profile] Extracted 73 scoped chars
+[2026-12-08T12:53:50.765Z] [INFO]   Email:   encantodestinations@gmail.com
+[2026-12-08T12:53:50.765Z] [INFO]   Email2:  —
+[2026-12-08T12:53:50.765Z] [INFO]   Phone:   Not Found
+[2026-12-08T12:53:50.765Z] [INFO]   Phone2:  —
+[2026-12-08T12:53:50.765Z] [INFO]   Website: http://encantofarmstays.com
+[2026-12-08T12:53:50.895Z] [INFO] [Excel] Row 30 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T12:53:50.944Z] [INFO] 
+  [30/351] "Anantharaman Dhamodharan"
+[2026-12-08T12:53:50.944Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1711525
+[2026-12-08T12:53:50.944Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1711525
+[2026-12-08T12:53:51.644Z] [INFO] [Profile] Scraping...
+[2026-12-08T12:53:57.188Z] [INFO] [Profile] Extracted 711 scoped chars
+[2026-12-08T12:53:57.188Z] [INFO]   Email:   hoteldreamland288@gmail.com
+[2026-12-08T12:53:57.188Z] [INFO]   Email2:  —
+[2026-12-08T12:53:57.188Z] [INFO]   Phone:   Not Found
+[2026-12-08T12:53:57.188Z] [INFO]   Phone2:  —
+[2026-12-08T12:53:57.189Z] [INFO]   Website: Not Found
+[2026-12-08T12:53:57.278Z] [INFO] [Excel] Row 31 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T12:53:57.325Z] [INFO] 
+  [31/351] "ANIL NAIR"
+[2026-12-08T12:53:57.325Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2340563
+[2026-12-08T12:53:57.325Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2340563
+[2026-12-08T12:53:58.097Z] [INFO] [Profile] Scraping...
+[2026-12-08T12:54:03.631Z] [INFO] [Profile] Extracted 55 scoped chars
+[2026-12-08T12:54:03.631Z] [INFO]   Email:   gm@imahouse.in
+[2026-12-08T12:54:03.631Z] [INFO]   Email2:  —
+[2026-12-08T12:54:03.631Z] [INFO]   Phone:   Not Found
+[2026-12-08T12:54:03.631Z] [INFO]   Phone2:  —
+[2026-12-08T12:54:03.631Z] [INFO]   Website: http://WWW.IMACOCHIN.ORG
+[2026-12-08T12:54:03.702Z] [INFO] [Excel] Row 32 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T12:54:03.729Z] [INFO] 
+  [32/351] "Anjana Pretheep"
+[2026-12-08T12:54:03.729Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2478230
+[2026-12-08T12:54:03.729Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2478230
+[2026-12-08T12:54:04.350Z] [INFO] [Profile] Scraping...
+[2026-12-08T12:54:09.910Z] [INFO] [Profile] Extracted 72 scoped chars
+[2026-12-08T12:54:09.910Z] [INFO]   Email:   anjanapretheep@gmail.com
+[2026-12-08T12:54:09.910Z] [INFO]   Email2:  —
+[2026-12-08T12:54:09.910Z] [INFO]   Phone:   Not Found
+[2026-12-08T12:54:09.910Z] [INFO]   Phone2:  —
+[2026-12-08T12:54:09.910Z] [INFO]   Website: http://www.prathibaheritage.com
+[2026-12-08T12:54:09.983Z] [INFO] [Excel] Row 33 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T12:54:10.029Z] [INFO] 
+  [33/351] "Ankita Kapoor"
+[2026-12-08T12:54:10.029Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1697179
+[2026-12-08T12:54:10.029Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1697179
+[2026-12-08T12:54:10.654Z] [INFO] [Profile] Scraping...
+[2026-12-08T12:54:13.940Z] [INFO] ═══════════════════════════════════════════
+[2026-12-08T12:54:13.941Z] [INFO]   BNI BOT  –  Multi-Country Edition
+[2026-12-08T12:54:13.941Z] [INFO]   Window: VISIBLE (Headed)
+[2026-12-08T12:54:13.941Z] [INFO]   Mode:   RESUME (preserve existing rows)
+[2026-12-08T12:54:13.941Z] [INFO] ═══════════════════════════════════════════
+
+[2026-12-08T12:54:13.995Z] [INFO] [Main] 1 countries to process.
+
+[2026-12-08T12:54:14.818Z] [INFO] [Login] Navigating to login page...
+[2026-12-08T12:54:16.518Z] [INFO] [Profile] Extracted 65 scoped chars
+[2026-12-08T12:54:16.519Z] [INFO]   Email:   ankikhanna30@gmail.com
+[2026-12-08T12:54:16.519Z] [INFO]   Email2:  —
+[2026-12-08T12:54:16.519Z] [INFO]   Phone:   Not Found
+[2026-12-08T12:54:16.519Z] [INFO]   Phone2:  —
+[2026-12-08T12:54:16.519Z] [INFO]   Website: http://www.yatharthinn.com
+[2026-12-08T12:54:16.606Z] [INFO] [Excel] Row 34 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T12:54:16.655Z] [INFO] 
+  [34/351] "Anmol Bakaya"
+[2026-12-08T12:54:16.655Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2408806
+[2026-12-08T12:54:16.656Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2408806
+[2026-12-08T12:54:17.395Z] [INFO] [Profile] Scraping...
+[2026-12-08T12:54:22.930Z] [INFO] [Profile] Extracted 711 scoped chars
+[2026-12-08T12:54:22.930Z] [INFO]   Email:   Not Found
+[2026-12-08T12:54:22.930Z] [INFO]   Email2:  —
+[2026-12-08T12:54:22.930Z] [INFO]   Phone:   Not Found
+[2026-12-08T12:54:22.930Z] [INFO]   Phone2:  —
+[2026-12-08T12:54:22.930Z] [INFO]   Website: Not Found
+[2026-12-08T12:54:22.940Z] [INFO]   [NoData] No contact info for "Anmol Bakaya" — row marked NoData
+[2026-12-08T12:54:23.106Z] [INFO] 
+  [35/351] "Anoop Ajay Kumar"
+[2026-12-08T12:54:23.106Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2507898
+[2026-12-08T12:54:23.107Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2507898
+[2026-12-08T12:54:23.743Z] [INFO] [Profile] Scraping...
+[2026-12-08T12:54:25.197Z] [INFO] [Login] Login verified. URL: https://www.bniconnectglobal.com/web/dashboard
+[2026-12-08T12:54:25.197Z] [INFO] 
+════════════════════════════════════════════════════════════
+[2026-12-08T12:54:25.197Z] [INFO] [Country] India  (5 categories)
+[2026-12-08T12:54:25.197Z] [INFO] ════════════════════════════════════════════════════════════
+[2026-12-08T12:54:25.435Z] [INFO] [Excel] Ready 5-sheet workbook: C:\Users\Akash\OneDrive - dextero.in\BNI\output\BNIPROFILE\India.xlsx
+[2026-12-08T12:54:25.435Z] [INFO] 
+────────────────────────────────────────────────────────────
+[2026-12-08T12:54:25.435Z] [INFO] [Category 1/5] Event & Business Service (Hotel)
+[2026-12-08T12:54:25.435Z] [INFO] ────────────────────────────────────────────────────────────
+[2026-12-08T12:54:25.436Z] [INFO] [Search] Country="India"  Category="Event & Business Service (Hotel)"
+[2026-12-08T12:54:28.305Z] [INFO] [Search] Filter opened via strategy 1
+[2026-12-08T12:54:29.285Z] [INFO] [Profile] Extracted 744 scoped chars
+[2026-12-08T12:54:29.285Z] [INFO]   Email:   Not Found
+[2026-12-08T12:54:29.285Z] [INFO]   Email2:  —
+[2026-12-08T12:54:29.285Z] [INFO]   Phone:   Not Found
+[2026-12-08T12:54:29.285Z] [INFO]   Phone2:  —
+[2026-12-08T12:54:29.285Z] [INFO]   Website: http://www.sreelakshmiresidency.com
+[2026-12-08T12:54:29.316Z] [INFO] [Search] Setting Country = India
+[2026-12-08T12:54:29.407Z] [INFO] [Excel] Row 36 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T12:54:29.486Z] [INFO] 
+  [36/351] "Antony Sagayaraj S"
+[2026-12-08T12:54:29.489Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2410081
+[2026-12-08T12:54:29.492Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2410081
+[2026-12-08T12:54:30.598Z] [INFO] [Profile] Scraping...
+[2026-12-08T12:54:31.481Z] [INFO] [Search] Setting Category = Event & Business Service (Hotel)
+[2026-12-08T12:54:34.021Z] [INFO] [Search] Selected option [0]: "Event & Business Service > Hotel" (score=1000)
+[2026-12-08T12:54:34.874Z] [INFO] [Search] Waiting for results...
+[2026-12-08T12:54:36.152Z] [INFO] [Profile] Extracted 157 scoped chars
+[2026-12-08T12:54:36.152Z] [INFO]   Email:   restaurant.cbe@gokulamhotels.com
+[2026-12-08T12:54:36.152Z] [INFO]   Email2:  —
+[2026-12-08T12:54:36.152Z] [INFO]   Phone:   Not Found
+[2026-12-08T12:54:36.152Z] [INFO]   Phone2:  —
+[2026-12-08T12:54:36.152Z] [INFO]   Website: https://gokulamhotels.com/gokulam-park-coimbatore
+[2026-12-08T12:54:36.241Z] [INFO] [Excel] Row 37 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T12:54:36.290Z] [INFO] 
+  [37/351] "Aravind Babu"
+[2026-12-08T12:54:36.290Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2030742
+[2026-12-08T12:54:36.290Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2030742
+[2026-12-08T12:54:37.364Z] [INFO] [Profile] Scraping...
+[2026-12-08T12:54:39.912Z] [INFO] [Scroll] Initial visible members harvested: 20
+[2026-12-08T12:54:41.806Z] [INFO] [Scroll] Step 2 | Harvested: 40 (+20)
+[2026-12-08T12:54:42.727Z] [INFO] [Scroll] Step 3 — no new rows or scroll movement (1/6)
+[2026-12-08T12:54:42.904Z] [INFO] [Profile] Extracted 191 scoped chars
+[2026-12-08T12:54:42.905Z] [INFO]   Email:   aravindb041994@gmail.com
+[2026-12-08T12:54:42.905Z] [INFO]   Email2:  —
+[2026-12-08T12:54:42.906Z] [INFO]   Phone:   Not Found
+[2026-12-08T12:54:42.906Z] [INFO]   Phone2:  —
+[2026-12-08T12:54:42.906Z] [INFO]   Website: http://www.hotelrivieraa.in
+[2026-12-08T12:54:43.074Z] [INFO] [Excel] Row 38 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T12:54:43.112Z] [INFO] 
+  [38/351] "Archana S Bhat"
+[2026-12-08T12:54:43.112Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2438454
+[2026-12-08T12:54:43.112Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2438454
+[2026-12-08T12:54:43.674Z] [INFO] [Scroll] Step 4 — no new rows or scroll movement (2/6)
+[2026-12-08T12:54:43.839Z] [INFO] [Profile] Scraping...
+[2026-12-08T12:54:44.606Z] [INFO] [Scroll] Step 5 — no new rows or scroll movement (3/6)
+[2026-12-08T12:54:47.623Z] [INFO] [Scroll] Nudge unlocked +20 rows (total: 60)
+[2026-12-08T12:54:48.549Z] [INFO] [Scroll] Step 6 — no new rows or scroll movement (1/6)
+[2026-12-08T12:54:49.383Z] [INFO] [Profile] Extracted 1208 scoped chars
+[2026-12-08T12:54:49.384Z] [INFO]   Email:   Not Found
+[2026-12-08T12:54:49.384Z] [INFO]   Email2:  —
+[2026-12-08T12:54:49.384Z] [INFO]   Phone:   Not Found
+[2026-12-08T12:54:49.384Z] [INFO]   Phone2:  —
+[2026-12-08T12:54:49.384Z] [INFO]   Website: http://Www.woodsideprestigetpt.com
+[2026-12-08T12:54:49.470Z] [INFO] [Excel] Row 39 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T12:54:49.481Z] [INFO] [Scroll] Step 7 — no new rows or scroll movement (2/6)
+[2026-12-08T12:54:49.528Z] [INFO] 
+  [39/351] "Arindam Sarkar"
+[2026-12-08T12:54:49.529Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2444423
+[2026-12-08T12:54:49.529Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2444423
+[2026-12-08T12:54:50.424Z] [INFO] [Scroll] Step 8 — no new rows or scroll movement (3/6)
+[2026-12-08T12:54:50.624Z] [INFO] [Profile] Scraping...
+[2026-12-08T12:54:53.459Z] [INFO] [Scroll] Nudge unlocked +20 rows (total: 80)
+[2026-12-08T12:54:54.406Z] [INFO] [Scroll] Step 9 — no new rows or scroll movement (1/6)
+[2026-12-08T12:54:55.352Z] [INFO] [Scroll] Step 10 — no new rows or scroll movement (2/6)
+[2026-12-08T12:54:56.171Z] [INFO] [Profile] Extracted 692 scoped chars
+[2026-12-08T12:54:56.172Z] [INFO]   Email:   ados@premiereamritsar.com
+[2026-12-08T12:54:56.172Z] [INFO]   Email2:  —
+[2026-12-08T12:54:56.172Z] [INFO]   Phone:   Not Found
+[2026-12-08T12:54:56.172Z] [INFO]   Phone2:  —
+[2026-12-08T12:54:56.172Z] [INFO]   Website: Not Found
+[2026-12-08T12:54:56.252Z] [INFO] [Excel] Row 40 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T12:54:56.291Z] [INFO] 
+  [40/351] "Arjun Kumar"
+[2026-12-08T12:54:56.303Z] [INFO] [Scroll] Step 11 — no new rows or scroll movement (3/6)
+[2026-12-08T12:54:56.295Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2434536
+[2026-12-08T12:54:56.301Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2434536
+[2026-12-08T12:54:57.452Z] [INFO] [Profile] Scraping...
+[2026-12-08T12:54:59.333Z] [INFO] [Scroll] Nudge unlocked +20 rows (total: 100)
+[2026-12-08T12:55:00.273Z] [INFO] [Scroll] Step 12 — no new rows or scroll movement (1/6)
+[2026-12-08T12:55:01.219Z] [INFO] [Scroll] Step 13 — no new rows or scroll movement (2/6)
+[2026-12-08T12:55:02.151Z] [INFO] [Scroll] Step 14 — no new rows or scroll movement (3/6)
+[2026-12-08T12:55:03.007Z] [INFO] [Profile] Extracted 668 scoped chars
+[2026-12-08T12:55:03.007Z] [INFO]   Email:   Not Found
+[2026-12-08T12:55:03.007Z] [INFO]   Email2:  —
+[2026-12-08T12:55:03.007Z] [INFO]   Phone:   Not Found
+[2026-12-08T12:55:03.007Z] [INFO]   Phone2:  —
+[2026-12-08T12:55:03.007Z] [INFO]   Website: Not Found
+[2026-12-08T12:55:03.018Z] [INFO]   [NoData] No contact info for "Arjun Kumar" — row marked NoData
+[2026-12-08T12:55:03.295Z] [INFO] 
+  [41/351] "Arpit Singhal"
+[2026-12-08T12:55:03.296Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1808585
+[2026-12-08T12:55:03.296Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1808585
+[2026-12-08T12:55:03.982Z] [INFO] [Profile] Scraping...
+[2026-12-08T12:55:05.258Z] [INFO] [Scroll] Nudge unlocked +20 rows (total: 120)
+[2026-12-08T12:55:06.218Z] [INFO] [Scroll] Step 15 — no new rows or scroll movement (1/6)
+[2026-12-08T12:55:07.172Z] [INFO] [Scroll] Step 16 — no new rows or scroll movement (2/6)
+[2026-12-08T12:55:08.130Z] [INFO] [Scroll] Step 17 — no new rows or scroll movement (3/6)
+[2026-12-08T12:55:09.539Z] [INFO] [Profile] Extracted 3037 scoped chars
+[2026-12-08T12:55:09.539Z] [INFO]   Email:   Not Found
+[2026-12-08T12:55:09.539Z] [INFO]   Email2:  —
+[2026-12-08T12:55:09.540Z] [INFO]   Phone:   +918385822000
+[2026-12-08T12:55:09.540Z] [INFO]   Phone2:  —
+[2026-12-08T12:55:09.540Z] [INFO]   Website: http://Www.mystichotelsjaipur.com
+[2026-12-08T12:55:09.626Z] [INFO] [Excel] Row 42 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T12:55:09.662Z] [INFO] 
+  [42/351] "Arth Agarwal"
+[2026-12-08T12:55:09.662Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2332196
+[2026-12-08T12:55:09.663Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2332196
+[2026-12-08T12:55:10.285Z] [INFO] [Profile] Scraping...
+[2026-12-08T12:55:11.173Z] [INFO] [Scroll] Nudge unlocked +20 rows (total: 140)
+[2026-12-08T12:55:12.130Z] [INFO] [Scroll] Step 18 — no new rows or scroll movement (1/6)
+[2026-12-08T12:55:13.081Z] [INFO] [Scroll] Step 19 — no new rows or scroll movement (2/6)
+[2026-12-08T12:55:14.011Z] [INFO] [Scroll] Step 20 — no new rows or scroll movement (3/6)
+[2026-12-08T12:55:15.824Z] [INFO] [Profile] Extracted 2092 scoped chars
+[2026-12-08T12:55:15.825Z] [INFO]   Email:   arthagarwal@savotel.in
+[2026-12-08T12:55:15.825Z] [INFO]   Email2:  —
+[2026-12-08T12:55:15.825Z] [INFO]   Phone:   +91 70321 70008
+[2026-12-08T12:55:15.825Z] [INFO]   Phone2:  9236386007
+[2026-12-08T12:55:15.825Z] [INFO]   Website: Not Found
+[2026-12-08T12:55:15.899Z] [INFO] [Excel] Row 43 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T12:55:15.939Z] [INFO] 
+  [43/351] "Arul Fran"
+[2026-12-08T12:55:15.939Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1272547
+[2026-12-08T12:55:15.940Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1272547
+[2026-12-08T12:55:16.947Z] [INFO] [Profile] Scraping...
+[2026-12-08T12:55:17.052Z] [INFO] [Scroll] Nudge unlocked +20 rows (total: 160)
+[2026-12-08T12:55:17.867Z] [ERROR] [Category] Search failed: page.waitForTimeout: Target page, context or browser has been closed
+[2026-12-08T12:55:17.868Z] [INFO] 
+────────────────────────────────────────────────────────────
+[2026-12-08T12:55:17.868Z] [INFO] [Category 2/5] Retail (Gifts)
+[2026-12-08T12:55:17.868Z] [INFO] ────────────────────────────────────────────────────────────
+[2026-12-08T12:55:17.869Z] [INFO] [Search] Country="India"  Category="Retail (Gifts)"
+[2026-12-08T12:55:17.870Z] [ERROR] [Category] Search failed: page.goto: Target page, context or browser has been closed
+[2026-12-08T12:55:17.870Z] [INFO] 
+────────────────────────────────────────────────────────────
+[2026-12-08T12:55:17.870Z] [INFO] [Category 3/5] Event & Business Service (Event Planner)
+[2026-12-08T12:55:17.870Z] [INFO] ────────────────────────────────────────────────────────────
+[2026-12-08T12:55:17.870Z] [INFO] [Search] Country="India"  Category="Event & Business Service (Event Planner)"
+[2026-12-08T12:55:17.872Z] [ERROR] [Category] Search failed: page.goto: Target page, context or browser has been closed
+[2026-12-08T12:55:17.873Z] [INFO] 
+────────────────────────────────────────────────────────────
+[2026-12-08T12:55:17.873Z] [INFO] [Category 4/5] Event & Business Service (Corporate Events)
+[2026-12-08T12:55:17.873Z] [INFO] ────────────────────────────────────────────────────────────
+[2026-12-08T12:55:17.874Z] [INFO] [Search] Country="India"  Category="Event & Business Service (Corporate Events)"
+[2026-12-08T12:55:17.876Z] [ERROR] [Category] Search failed: page.goto: Target page, context or browser has been closed
+[2026-12-08T12:55:17.876Z] [INFO] 
+────────────────────────────────────────────────────────────
+[2026-12-08T12:55:17.876Z] [INFO] [Category 5/5] Event & Business Service (Events)
+[2026-12-08T12:55:17.876Z] [INFO] ────────────────────────────────────────────────────────────
+[2026-12-08T12:55:17.877Z] [INFO] [Search] Country="India"  Category="Event & Business Service (Events)"
+[2026-12-08T12:55:17.879Z] [ERROR] [Category] Search failed: page.goto: Target page, context or browser has been closed
+[2026-12-08T12:55:17.886Z] [INFO] 
+✅ India complete → C:\Users\Akash\OneDrive - dextero.in\BNI\output\BNIPROFILE\India.xlsx
+[2026-12-08T12:55:17.902Z] [INFO] 
+[Main] 🎉 All countries done.
+[2026-12-08T12:55:22.505Z] [INFO] [Profile] Extracted 53 scoped chars
+[2026-12-08T12:55:22.505Z] [INFO]   Email:   gm@joebeach.in
+[2026-12-08T12:55:22.505Z] [INFO]   Email2:  —
+[2026-12-08T12:55:22.505Z] [INFO]   Phone:   Not Found
+[2026-12-08T12:55:22.505Z] [INFO]   Phone2:  —
+[2026-12-08T12:55:22.505Z] [INFO]   Website: http://www.joebeach.in
+[2026-12-08T12:55:22.628Z] [INFO] [Excel] Row 44 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T12:55:22.665Z] [INFO] 
+  [44/351] "ASHISH KUMAR MISHRA"
+[2026-12-08T12:55:22.665Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2328752
+[2026-12-08T12:55:22.665Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2328752
+[2026-12-08T12:55:23.624Z] [INFO] [Profile] Scraping...
+[2026-12-08T12:55:29.168Z] [INFO] [Profile] Extracted 169 scoped chars
+[2026-12-08T12:55:29.168Z] [INFO]   Email:   sankalpbanaras@gmail.com
+[2026-12-08T12:55:29.168Z] [INFO]   Email2:  —
+[2026-12-08T12:55:29.168Z] [INFO]   Phone:   Not Found
+[2026-12-08T12:55:29.168Z] [INFO]   Phone2:  —
+[2026-12-08T12:55:29.168Z] [INFO]   Website: http://www.hotelsankalp.com
+[2026-12-08T12:55:29.245Z] [INFO] [Excel] Row 45 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T12:55:29.277Z] [INFO] 
+  [45/351] "Ashlesh Ganesh Shenoy"
+[2026-12-08T12:55:29.278Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1870592
+[2026-12-08T12:55:29.278Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1870592
+[2026-12-08T12:55:29.794Z] [ERROR]   [Error] "Ashlesh Ganesh Shenoy": page.goto: net::ERR_ABORTED; maybe frame was detached?
+Call log:
+[2m  - navigating to "https://www.bniconnectglobal.com/web/secure/networkHome?userId=1870592", waiting until "domcontentloaded"[22m
+
+[2026-12-08T12:55:29.795Z] [INFO]   [NoData] No contact info for "Ashlesh Ganesh Shenoy" — row marked NoData
+[2026-12-08T12:55:29.952Z] [INFO] 
+  [46/351] "ASHWIN KUMAR S"
+[2026-12-08T12:55:29.952Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1789211
+[2026-12-08T12:55:29.952Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1789211
+[2026-12-08T12:55:29.953Z] [ERROR]   [Error] "ASHWIN KUMAR S": browserContext.newPage: Target page, context or browser has been closed
+[2026-12-08T12:55:29.954Z] [INFO]   [NoData] No contact info for "ASHWIN KUMAR S" — row marked NoData
+[2026-12-08T13:22:56.735Z] [INFO] ═══════════════════════════════════════════
+[2026-12-08T13:22:56.736Z] [INFO]   BNI BOT  –  Multi-Country Edition
+[2026-12-08T13:22:56.736Z] [INFO]   Window: VISIBLE (Headed)
+[2026-12-08T13:22:56.736Z] [INFO]   Mode:   RESUME (preserve existing rows)
+[2026-12-08T13:22:56.737Z] [INFO] ═══════════════════════════════════════════
+
+[2026-12-08T13:22:56.788Z] [INFO] [Main] 1 countries to process.
+
+[2026-12-08T13:22:57.738Z] [INFO] [Login] Navigating to login page...
+[2026-12-08T13:23:08.597Z] [INFO] [Login] Login verified. URL: https://www.bniconnectglobal.com/web/dashboard
+[2026-12-08T13:23:08.597Z] [INFO] 
+════════════════════════════════════════════════════════════
+[2026-12-08T13:23:08.597Z] [INFO] [Country] India  (5 categories)
+[2026-12-08T13:23:08.597Z] [INFO] ════════════════════════════════════════════════════════════
+[2026-12-08T13:23:08.824Z] [INFO] [Excel] Ready 5-sheet workbook: C:\Users\Akash\Desktop\BNI\output\BNIPROFILE\India.xlsx
+[2026-12-08T13:23:08.825Z] [INFO] 
+────────────────────────────────────────────────────────────
+[2026-12-08T13:23:08.825Z] [INFO] [Category 1/5] Event & Business Service (Hotel)
+[2026-12-08T13:23:08.825Z] [INFO] ────────────────────────────────────────────────────────────
+[2026-12-08T13:23:08.826Z] [INFO] [Search] Country="India"  Category="Event & Business Service (Hotel)"
+[2026-12-08T13:23:09.522Z] [WARN] [Search] React mount check timed out
+[2026-12-08T13:23:09.523Z] [ERROR] [Category] Search failed: page.waitForTimeout: Target page, context or browser has been closed
+[2026-12-08T13:23:09.524Z] [INFO] 
+────────────────────────────────────────────────────────────
+[2026-12-08T13:23:09.524Z] [INFO] [Category 2/5] Retail (Gifts)
+[2026-12-08T13:23:09.524Z] [INFO] ────────────────────────────────────────────────────────────
+[2026-12-08T13:23:09.524Z] [INFO] [Search] Country="India"  Category="Retail (Gifts)"
+[2026-12-08T13:23:09.525Z] [ERROR] [Category] Search failed: page.goto: Target page, context or browser has been closed
+[2026-12-08T13:23:09.526Z] [INFO] 
+────────────────────────────────────────────────────────────
+[2026-12-08T13:23:09.526Z] [INFO] [Category 3/5] Event & Business Service (Event Planner)
+[2026-12-08T13:23:09.526Z] [INFO] ────────────────────────────────────────────────────────────
+[2026-12-08T13:23:09.526Z] [INFO] [Search] Country="India"  Category="Event & Business Service (Event Planner)"
+[2026-12-08T13:23:09.527Z] [ERROR] [Category] Search failed: page.goto: Target page, context or browser has been closed
+[2026-12-08T13:23:09.527Z] [INFO] 
+────────────────────────────────────────────────────────────
+[2026-12-08T13:23:09.528Z] [INFO] [Category 4/5] Event & Business Service (Corporate Events)
+[2026-12-08T13:23:09.530Z] [INFO] ────────────────────────────────────────────────────────────
+[2026-12-08T13:23:09.531Z] [INFO] [Search] Country="India"  Category="Event & Business Service (Corporate Events)"
+[2026-12-08T13:23:09.535Z] [ERROR] [Category] Search failed: page.goto: Target page, context or browser has been closed
+[2026-12-08T13:23:09.535Z] [INFO] 
+────────────────────────────────────────────────────────────
+[2026-12-08T13:23:09.537Z] [INFO] [Category 5/5] Event & Business Service (Events)
+[2026-12-08T13:23:09.537Z] [INFO] ────────────────────────────────────────────────────────────
+[2026-12-08T13:23:09.537Z] [INFO] [Search] Country="India"  Category="Event & Business Service (Events)"
+[2026-12-08T13:23:09.538Z] [ERROR] [Category] Search failed: page.goto: Target page, context or browser has been closed
+[2026-12-08T13:23:09.542Z] [INFO] 
+✅ India complete → C:\Users\Akash\Desktop\BNI\output\BNIPROFILE\India.xlsx
+[2026-12-08T13:23:09.542Z] [INFO] 
+[Main] 🎉 All countries done.
+[2026-12-08T13:23:21.350Z] [INFO] ═══════════════════════════════════════════
+[2026-12-08T13:23:21.351Z] [INFO]   BNI BOT  –  Multi-Country Edition
+[2026-12-08T13:23:21.351Z] [INFO]   Window: BACKGROUND (Headless 1920x1080)
+[2026-12-08T13:23:21.351Z] [INFO]   Mode:   RESUME (preserve existing rows)
+[2026-12-08T13:23:21.351Z] [INFO] ═══════════════════════════════════════════
+
+[2026-12-08T13:23:21.398Z] [INFO] [Main] 1 countries to process.
+
+[2026-12-08T13:23:21.838Z] [INFO] [Login] Navigating to login page...
+[2026-12-08T13:23:32.311Z] [INFO] [Login] Login verified. URL: https://www.bniconnectglobal.com/web/dashboard
+[2026-12-08T13:23:32.311Z] [INFO] 
+════════════════════════════════════════════════════════════
+[2026-12-08T13:23:32.311Z] [INFO] [Country] India  (5 categories)
+[2026-12-08T13:23:32.311Z] [INFO] ════════════════════════════════════════════════════════════
+[2026-12-08T13:23:32.504Z] [INFO] [Excel] Ready 5-sheet workbook: C:\Users\Akash\Desktop\BNI\output\BNIPROFILE\India.xlsx
+[2026-12-08T13:23:32.505Z] [INFO] 
+────────────────────────────────────────────────────────────
+[2026-12-08T13:23:32.505Z] [INFO] [Category 1/5] Event & Business Service (Hotel)
+[2026-12-08T13:23:32.505Z] [INFO] ────────────────────────────────────────────────────────────
+[2026-12-08T13:23:32.505Z] [INFO] [Search] Country="India"  Category="Event & Business Service (Hotel)"
+[2026-12-08T13:23:35.759Z] [INFO] [Search] Filter opened via strategy 1
+[2026-12-08T13:23:36.774Z] [INFO] [Search] Setting Country = India
+[2026-12-08T13:23:38.843Z] [INFO] [Search] Setting Category = Event & Business Service (Hotel)
+[2026-12-08T13:23:41.296Z] [INFO] [Search] Selected option [0]: "Event & Business Service > Hotel" (score=1000)
+[2026-12-08T13:23:42.144Z] [INFO] [Search] Waiting for results...
+[2026-12-08T13:23:47.174Z] [INFO] [Scroll] Initial visible members harvested: 20
+[2026-12-08T13:23:49.055Z] [INFO] [Scroll] Step 2 | Harvested: 40 (+20)
+[2026-12-08T13:23:49.998Z] [INFO] [Scroll] Step 3 — no new rows or scroll movement (1/6)
+[2026-12-08T13:23:50.926Z] [INFO] [Scroll] Step 4 — no new rows or scroll movement (2/6)
+[2026-12-08T13:23:51.864Z] [INFO] [Scroll] Step 5 — no new rows or scroll movement (3/6)
+[2026-12-08T13:23:54.892Z] [INFO] [Scroll] Nudge unlocked +20 rows (total: 60)
+[2026-12-08T13:23:55.825Z] [INFO] [Scroll] Step 6 — no new rows or scroll movement (1/6)
+[2026-12-08T13:23:56.755Z] [INFO] [Scroll] Step 7 — no new rows or scroll movement (2/6)
+[2026-12-08T13:23:57.691Z] [INFO] [Scroll] Step 8 — no new rows or scroll movement (3/6)
+[2026-12-08T13:24:00.736Z] [INFO] [Scroll] Nudge unlocked +20 rows (total: 80)
+[2026-12-08T13:24:01.667Z] [INFO] [Scroll] Step 9 — no new rows or scroll movement (1/6)
+[2026-12-08T13:24:02.604Z] [INFO] [Scroll] Step 10 — no new rows or scroll movement (2/6)
+[2026-12-08T13:24:03.548Z] [INFO] [Scroll] Step 11 — no new rows or scroll movement (3/6)
+[2026-12-08T13:24:06.586Z] [INFO] [Scroll] Nudge unlocked +20 rows (total: 100)
+[2026-12-08T13:24:07.524Z] [INFO] [Scroll] Step 12 — no new rows or scroll movement (1/6)
+[2026-12-08T13:24:08.469Z] [INFO] [Scroll] Step 13 — no new rows or scroll movement (2/6)
+[2026-12-08T13:24:09.404Z] [INFO] [Scroll] Step 14 — no new rows or scroll movement (3/6)
+[2026-12-08T13:24:12.454Z] [INFO] [Scroll] Nudge unlocked +20 rows (total: 120)
+[2026-12-08T13:24:13.386Z] [INFO] [Scroll] Step 15 — no new rows or scroll movement (1/6)
+[2026-12-08T13:24:14.329Z] [INFO] [Scroll] Step 16 — no new rows or scroll movement (2/6)
+[2026-12-08T13:24:15.279Z] [INFO] [Scroll] Step 17 — no new rows or scroll movement (3/6)
+[2026-12-08T13:24:18.314Z] [INFO] [Scroll] Nudge unlocked +20 rows (total: 140)
+[2026-12-08T13:24:19.268Z] [INFO] [Scroll] Step 18 — no new rows or scroll movement (1/6)
+[2026-12-08T13:24:20.216Z] [INFO] [Scroll] Step 19 — no new rows or scroll movement (2/6)
+[2026-12-08T13:24:21.161Z] [INFO] [Scroll] Step 20 — no new rows or scroll movement (3/6)
+[2026-12-08T13:24:24.218Z] [INFO] [Scroll] Nudge unlocked +20 rows (total: 160)
+[2026-12-08T13:24:25.157Z] [INFO] [Scroll] Step 21 — no new rows or scroll movement (1/6)
+[2026-12-08T13:24:26.134Z] [INFO] [Scroll] Step 22 — no new rows or scroll movement (2/6)
+[2026-12-08T13:24:27.069Z] [INFO] [Scroll] Step 23 — no new rows or scroll movement (3/6)
+[2026-12-08T13:24:30.115Z] [INFO] [Scroll] Nudge unlocked +20 rows (total: 180)
+[2026-12-08T13:24:31.063Z] [INFO] [Scroll] Step 24 — no new rows or scroll movement (1/6)
+[2026-12-08T13:24:31.999Z] [INFO] [Scroll] Step 25 — no new rows or scroll movement (2/6)
+[2026-12-08T13:24:32.941Z] [INFO] [Scroll] Step 26 — no new rows or scroll movement (3/6)
+[2026-12-08T13:24:35.984Z] [INFO] [Scroll] Nudge unlocked +20 rows (total: 200)
+[2026-12-08T13:24:36.949Z] [INFO] [Scroll] Step 27 — no new rows or scroll movement (1/6)
+[2026-12-08T13:24:37.900Z] [INFO] [Scroll] Step 28 — no new rows or scroll movement (2/6)
+[2026-12-08T13:24:38.846Z] [INFO] [Scroll] Step 29 — no new rows or scroll movement (3/6)
+[2026-12-08T13:24:41.896Z] [INFO] [Scroll] Nudge unlocked +20 rows (total: 220)
+[2026-12-08T13:24:42.843Z] [INFO] [Scroll] Step 30 — no new rows or scroll movement (1/6)
+[2026-12-08T13:24:43.791Z] [INFO] [Scroll] Step 31 — no new rows or scroll movement (2/6)
+[2026-12-08T13:24:44.756Z] [INFO] [Scroll] Step 32 — no new rows or scroll movement (3/6)
+[2026-12-08T13:24:47.810Z] [INFO] [Scroll] Nudge unlocked +20 rows (total: 240)
+[2026-12-08T13:24:48.777Z] [INFO] [Scroll] Step 33 — no new rows or scroll movement (1/6)
+[2026-12-08T13:24:49.725Z] [INFO] [Scroll] Step 34 — no new rows or scroll movement (2/6)
+[2026-12-08T13:24:50.669Z] [INFO] [Scroll] Step 35 — no new rows or scroll movement (3/6)
+[2026-12-08T13:24:53.711Z] [INFO] [Scroll] Nudge unlocked +20 rows (total: 260)
+[2026-12-08T13:24:54.674Z] [INFO] [Scroll] Step 36 — no new rows or scroll movement (1/6)
+[2026-12-08T13:24:55.621Z] [INFO] [Scroll] Step 37 — no new rows or scroll movement (2/6)
+[2026-12-08T13:24:56.567Z] [INFO] [Scroll] Step 38 — no new rows or scroll movement (3/6)
+[2026-12-08T13:24:59.608Z] [INFO] [Scroll] Nudge unlocked +20 rows (total: 280)
+[2026-12-08T13:25:00.573Z] [INFO] [Scroll] Step 39 — no new rows or scroll movement (1/6)
+[2026-12-08T13:25:01.533Z] [INFO] [Scroll] Step 40 — no new rows or scroll movement (2/6)
+[2026-12-08T13:25:02.484Z] [INFO] [Scroll] Step 41 — no new rows or scroll movement (3/6)
+[2026-12-08T13:25:05.520Z] [INFO] [Scroll] Nudge unlocked +20 rows (total: 300)
+[2026-12-08T13:25:06.487Z] [INFO] [Scroll] Step 42 — no new rows or scroll movement (1/6)
+[2026-12-08T13:25:07.459Z] [INFO] [Scroll] Step 43 — no new rows or scroll movement (2/6)
+[2026-12-08T13:25:08.417Z] [INFO] [Scroll] Step 44 — no new rows or scroll movement (3/6)
+[2026-12-08T13:25:11.456Z] [INFO] [Scroll] Nudge unlocked +20 rows (total: 320)
+[2026-12-08T13:25:12.433Z] [INFO] [Scroll] Step 45 — no new rows or scroll movement (1/6)
+[2026-12-08T13:25:13.375Z] [INFO] [Scroll] Step 46 — no new rows or scroll movement (2/6)
+[2026-12-08T13:25:14.322Z] [INFO] [Scroll] Step 47 — no new rows or scroll movement (3/6)
+[2026-12-08T13:25:17.366Z] [INFO] [Scroll] Nudge unlocked +20 rows (total: 340)
+[2026-12-08T13:25:18.346Z] [INFO] [Scroll] Step 48 — no new rows or scroll movement (1/6)
+[2026-12-08T13:25:19.301Z] [INFO] [Scroll] Step 49 — no new rows or scroll movement (2/6)
+[2026-12-08T13:25:20.266Z] [INFO] [Scroll] Step 50 — no new rows or scroll movement (3/6)
+[2026-12-08T13:25:23.318Z] [INFO] [Scroll] Nudge unlocked +11 rows (total: 351)
+[2026-12-08T13:25:24.281Z] [INFO] [Scroll] Step 51 — no new rows or scroll movement (1/6)
+[2026-12-08T13:25:25.249Z] [INFO] [Scroll] Step 52 — no new rows or scroll movement (2/6)
+[2026-12-08T13:25:26.208Z] [INFO] [Scroll] Step 53 — no new rows or scroll movement (3/6)
+[2026-12-08T13:25:30.199Z] [INFO] [Scroll] Step 54 — no new rows or scroll movement (4/6)
+[2026-12-08T13:25:31.148Z] [INFO] [Scroll] Step 55 — no new rows or scroll movement (5/6)
+[2026-12-08T13:25:32.100Z] [INFO] [Scroll] Step 56 — no new rows or scroll movement (6/6)
+[2026-12-08T13:25:33.142Z] [INFO] [Search] Total unique members harvested: 351
+[2026-12-08T13:25:33.142Z] [INFO] [Category] Found 351 members.
+[2026-12-08T13:25:33.143Z] [INFO] [Output] Writing 351 members to sheet "Event & Business Service (Hotel"
+[2026-12-08T13:25:33.319Z] [INFO] [Excel] Sheet "Event & Business Service (Hotel": 0 added, 351 duplicates skipped
+[2026-12-08T13:25:33.370Z] [INFO] 
+  [1/351] "Aaron Gomes"
+[2026-12-08T13:25:33.370Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1807823
+[2026-12-08T13:25:33.370Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1807823
+[2026-12-08T13:25:34.704Z] [INFO] [Profile] Scraping...
+[2026-12-08T13:25:39.753Z] [INFO] [Profile] Got 137 chars
+[2026-12-08T13:25:39.755Z] [INFO]   Email:   Aaron80@rediffmail.com
+[2026-12-08T13:25:39.756Z] [INFO]   Email2:  —
+[2026-12-08T13:25:39.756Z] [INFO]   Phone:   Not Found
+[2026-12-08T13:25:39.756Z] [INFO]   Phone2:  —
+[2026-12-08T13:25:39.756Z] [INFO]   Website: Not Found
+[2026-12-08T13:25:39.878Z] [INFO] [Excel] Row 2 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T13:25:39.908Z] [INFO] 
+  [2/351] "ABDUL JABBAR PP"
+[2026-12-08T13:25:39.908Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2329184
+[2026-12-08T13:25:39.908Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2329184
+[2026-12-08T13:25:40.998Z] [INFO] [Profile] Scraping...
+[2026-12-08T13:25:46.057Z] [INFO] [Profile] Got 0 chars
+[2026-12-08T13:25:46.057Z] [INFO]   Email:   Not Found
+[2026-12-08T13:25:46.058Z] [INFO]   Email2:  —
+[2026-12-08T13:25:46.058Z] [INFO]   Phone:   Not Found
+[2026-12-08T13:25:46.058Z] [INFO]   Phone2:  —
+[2026-12-08T13:25:46.058Z] [INFO]   Website: Not Found
+[2026-12-08T13:25:46.065Z] [INFO]   [NoData] No contact info for "ABDUL JABBAR PP" — row marked NoData
+[2026-12-08T13:25:46.197Z] [INFO] 
+  [3/351] "Abhanshu Kejriwal"
+[2026-12-08T13:25:46.197Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1542086
+[2026-12-08T13:25:46.197Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1542086
+[2026-12-08T13:25:47.213Z] [INFO] [Profile] Scraping...
+[2026-12-08T13:25:52.259Z] [INFO] [Profile] Got 325 chars
+[2026-12-08T13:25:52.260Z] [INFO]   Email:   abhanshu11@gmail.com
+[2026-12-08T13:25:52.261Z] [INFO]   Email2:  —
+[2026-12-08T13:25:52.261Z] [INFO]   Phone:   8011004512
+[2026-12-08T13:25:52.261Z] [INFO]   Phone2:  —
+[2026-12-08T13:25:52.261Z] [INFO]   Website: http://www.hoteltheornate.com
+[2026-12-08T13:25:52.346Z] [INFO] [Excel] Row 4 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T13:25:52.378Z] [INFO] 
+  [4/351] "Abhijit Singh"
+[2026-12-08T13:25:52.378Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2395516
+[2026-12-08T13:25:52.378Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2395516
+[2026-12-08T13:25:52.984Z] [INFO] [Profile] Scraping...
+[2026-12-08T13:25:58.049Z] [INFO] [Profile] Got 186 chars
+[2026-12-08T13:25:58.049Z] [INFO]   Email:   Not Found
+[2026-12-08T13:25:58.049Z] [INFO]   Email2:  —
+[2026-12-08T13:25:58.050Z] [INFO]   Phone:   Not Found
+[2026-12-08T13:25:58.050Z] [INFO]   Phone2:  —
+[2026-12-08T13:25:58.050Z] [INFO]   Website: http://www.beatlehotels.com
+[2026-12-08T13:25:58.127Z] [INFO] [Excel] Row 5 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T13:25:58.178Z] [INFO] 
+  [5/351] "ABHINANDAN KHUNTIA"
+[2026-12-08T13:25:58.178Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2478724
+[2026-12-08T13:25:58.179Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2478724
+[2026-12-08T13:25:58.813Z] [INFO] [Profile] Scraping...
+[2026-12-08T13:26:03.874Z] [INFO] [Profile] Got 209 chars
+[2026-12-08T13:26:03.875Z] [INFO]   Email:   yogarjunpalace.md@gmail.com
+[2026-12-08T13:26:03.875Z] [INFO]   Email2:  —
+[2026-12-08T13:26:03.875Z] [INFO]   Phone:   Not Found
+[2026-12-08T13:26:03.875Z] [INFO]   Phone2:  —
+[2026-12-08T13:26:03.875Z] [INFO]   Website: http://www.yogarjunpalace.com
+[2026-12-08T13:26:03.950Z] [INFO] [Excel] Row 6 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T13:26:03.978Z] [INFO] 
+  [6/351] "Abhishek Patro"
+[2026-12-08T13:26:03.978Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2270601
+[2026-12-08T13:26:03.978Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2270601
+[2026-12-08T13:26:04.578Z] [INFO] [Profile] Scraping...
+[2026-12-08T13:26:09.642Z] [INFO] [Profile] Got 0 chars
+[2026-12-08T13:26:09.642Z] [INFO]   Email:   Not Found
+[2026-12-08T13:26:09.642Z] [INFO]   Email2:  —
+[2026-12-08T13:26:09.643Z] [INFO]   Phone:   Not Found
+[2026-12-08T13:26:09.643Z] [INFO]   Phone2:  —
+[2026-12-08T13:26:09.643Z] [INFO]   Website: Not Found
+[2026-12-08T13:26:09.652Z] [INFO]   [NoData] No contact info for "Abhishek Patro" — row marked NoData
+[2026-12-08T13:26:09.749Z] [INFO] 
+  [7/351] "Abhishek Sharma"
+[2026-12-08T13:26:09.749Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2517332
+[2026-12-08T13:26:09.750Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2517332
+[2026-12-08T13:26:10.349Z] [INFO] [Profile] Scraping...
+[2026-12-08T13:26:15.466Z] [INFO] [Profile] Got 149 chars
+[2026-12-08T13:26:15.467Z] [INFO]   Email:   Not Found
+[2026-12-08T13:26:15.467Z] [INFO]   Email2:  —
+[2026-12-08T13:26:15.467Z] [INFO]   Phone:   Not Found
+[2026-12-08T13:26:15.468Z] [INFO]   Phone2:  —
+[2026-12-08T13:26:15.468Z] [INFO]   Website: https://www.lyfehotels.com/
+[2026-12-08T13:26:15.547Z] [INFO] [Excel] Row 8 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T13:26:15.579Z] [INFO] 
+  [8/351] "Abilash NS"
+[2026-12-08T13:26:15.580Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2369529
+[2026-12-08T13:26:15.580Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2369529
+[2026-12-08T13:26:16.167Z] [INFO] [Profile] Scraping...
+[2026-12-08T13:26:21.229Z] [INFO] [Profile] Got 155 chars
+[2026-12-08T13:26:21.229Z] [INFO]   Email:   Not Found
+[2026-12-08T13:26:21.229Z] [INFO]   Email2:  —
+[2026-12-08T13:26:21.229Z] [INFO]   Phone:   Not Found
+[2026-12-08T13:26:21.229Z] [INFO]   Phone2:  —
+[2026-12-08T13:26:21.230Z] [INFO]   Website: http://www.classicpavilion.com
+[2026-12-08T13:26:21.317Z] [INFO] [Excel] Row 9 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T13:26:21.388Z] [INFO] 
+  [9/351] "ADVAITH SRIVATSA M R"
+[2026-12-08T13:26:21.389Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2055898
+[2026-12-08T13:26:21.389Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2055898
+[2026-12-08T13:26:22.265Z] [INFO] [Profile] Scraping...
+[2026-12-08T13:26:27.323Z] [INFO] [Profile] Got 358 chars
+[2026-12-08T13:26:27.324Z] [INFO]   Email:   advaithsrivatsamr@gmail.com
+[2026-12-08T13:26:27.324Z] [INFO]   Email2:  —
+[2026-12-08T13:26:27.324Z] [INFO]   Phone:   8050206258
+[2026-12-08T13:26:27.324Z] [INFO]   Phone2:  6363328818
+[2026-12-08T13:26:27.324Z] [INFO]   Website: http://advaithaserenityresorts.com
+[2026-12-08T13:26:27.402Z] [INFO] [Excel] Row 10 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T13:26:27.447Z] [INFO] 
+  [10/351] "AHAMMED SHAJAHAN"
+[2026-12-08T13:26:27.447Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2206049
+[2026-12-08T13:26:27.448Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2206049
+[2026-12-08T13:26:28.051Z] [INFO] [Profile] Scraping...
+[2026-12-08T13:26:33.116Z] [INFO] [Profile] Got 216 chars
+[2026-12-08T13:26:33.117Z] [INFO]   Email:   Not Found
+[2026-12-08T13:26:33.117Z] [INFO]   Email2:  —
+[2026-12-08T13:26:33.117Z] [INFO]   Phone:   Not Found
+[2026-12-08T13:26:33.117Z] [INFO]   Phone2:  —
+[2026-12-08T13:26:33.117Z] [INFO]   Website: https://www.fortview.in/
+[2026-12-08T13:26:33.193Z] [INFO] [Excel] Row 11 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T13:26:33.229Z] [INFO] 
+  [11/351] "AJAY DASMOHAPATRA"
+[2026-12-08T13:26:33.229Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2483076
+[2026-12-08T13:26:33.229Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2483076
+[2026-12-08T13:26:33.846Z] [INFO] [Profile] Scraping...
+[2026-12-08T13:26:38.902Z] [INFO] [Profile] Got 0 chars
+[2026-12-08T13:26:38.902Z] [INFO]   Email:   Not Found
+[2026-12-08T13:26:38.902Z] [INFO]   Email2:  —
+[2026-12-08T13:26:38.902Z] [INFO]   Phone:   Not Found
+[2026-12-08T13:26:38.903Z] [INFO]   Phone2:  —
+[2026-12-08T13:26:38.903Z] [INFO]   Website: Not Found
+[2026-12-08T13:26:38.910Z] [INFO]   [NoData] No contact info for "AJAY DASMOHAPATRA" — row marked NoData
+[2026-12-08T13:26:39.017Z] [INFO] 
+  [12/351] "Ajay Rajeev"
+[2026-12-08T13:26:39.017Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2234352
+[2026-12-08T13:26:39.017Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2234352
+[2026-12-08T13:26:40.024Z] [INFO] [Profile] Scraping...
+[2026-12-08T13:26:45.080Z] [INFO] [Profile] Got 287 chars
+[2026-12-08T13:26:45.081Z] [INFO]   Email:   info@seapalace.info
+[2026-12-08T13:26:45.081Z] [INFO]   Email2:  —
+[2026-12-08T13:26:45.081Z] [INFO]   Phone:   +918606380008
+[2026-12-08T13:26:45.081Z] [INFO]   Phone2:  +918891641384
+[2026-12-08T13:26:45.081Z] [INFO]   Website: Not Found
+[2026-12-08T13:26:45.158Z] [INFO] [Excel] Row 13 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T13:26:45.197Z] [INFO] 
+  [13/351] "Ajay Sohal"
+[2026-12-08T13:26:45.198Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2339100
+[2026-12-08T13:26:45.198Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2339100
+[2026-12-08T13:26:45.815Z] [INFO] [Profile] Scraping...
+[2026-12-08T13:26:50.872Z] [INFO] [Profile] Got 151 chars
+[2026-12-08T13:26:50.872Z] [INFO]   Email:   Not Found
+[2026-12-08T13:26:50.872Z] [INFO]   Email2:  —
+[2026-12-08T13:26:50.872Z] [INFO]   Phone:   Not Found
+[2026-12-08T13:26:50.872Z] [INFO]   Phone2:  —
+[2026-12-08T13:26:50.872Z] [INFO]   Website: https://www.vivaanstays.com/
+[2026-12-08T13:26:50.945Z] [INFO] [Excel] Row 14 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T13:26:50.976Z] [INFO] 
+  [14/351] "Ajit Singh Lamba"
+[2026-12-08T13:26:50.976Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1193209
+[2026-12-08T13:26:50.976Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1193209
+[2026-12-08T13:26:51.590Z] [INFO] [Profile] Scraping...
+[2026-12-08T13:26:56.650Z] [INFO] [Profile] Got 153 chars
+[2026-12-08T13:26:56.650Z] [INFO]   Email:   Not Found
+[2026-12-08T13:26:56.650Z] [INFO]   Email2:  —
+[2026-12-08T13:26:56.650Z] [INFO]   Phone:   Not Found
+[2026-12-08T13:26:56.651Z] [INFO]   Phone2:  —
+[2026-12-08T13:26:56.651Z] [INFO]   Website: http://www.hotelsuryagrand.in
+[2026-12-08T13:26:56.723Z] [INFO] [Excel] Row 15 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T13:26:56.768Z] [INFO] 
+  [15/351] "Ajo Augustine"
+[2026-12-08T13:26:56.768Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1763965
+[2026-12-08T13:26:56.768Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1763965
+[2026-12-08T13:26:57.467Z] [INFO] [Profile] Scraping...
+[2026-12-08T13:27:02.523Z] [INFO] [Profile] Got 312 chars
+[2026-12-08T13:27:02.524Z] [INFO]   Email:   ajoedasseriyil@gmail.com
+[2026-12-08T13:27:02.524Z] [INFO]   Email2:  —
+[2026-12-08T13:27:02.524Z] [INFO]   Phone:   +919447101421
+[2026-12-08T13:27:02.524Z] [INFO]   Phone2:  +917559995559
+[2026-12-08T13:27:02.524Z] [INFO]   Website: http://www.rydgesinn.com
+[2026-12-08T13:27:02.600Z] [INFO] [Excel] Row 16 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T13:27:02.628Z] [INFO] 
+  [16/351] "Akshay Jain"
+[2026-12-08T13:27:02.629Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2165437
+[2026-12-08T13:27:02.629Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2165437
+[2026-12-08T13:27:03.226Z] [INFO] [Profile] Scraping...
+[2026-12-08T13:27:08.282Z] [INFO] [Profile] Got 354 chars
+[2026-12-08T13:27:08.282Z] [INFO]   Email:   2175akshay@gmail.com
+[2026-12-08T13:27:08.283Z] [INFO]   Email2:  —
+[2026-12-08T13:27:08.283Z] [INFO]   Phone:   +919650233011
+[2026-12-08T13:27:08.283Z] [INFO]   Phone2:  —
+[2026-12-08T13:27:08.283Z] [INFO]   Website: http://www.hotelolivegreens.com
+[2026-12-08T13:27:08.362Z] [INFO] [Excel] Row 17 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T13:27:08.413Z] [INFO] 
+  [17/351] "Akshay Kodwani"
+[2026-12-08T13:27:08.413Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2068014
+[2026-12-08T13:27:08.413Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2068014
+[2026-12-08T13:27:09.401Z] [INFO] [Profile] Scraping...
+[2026-12-08T13:27:14.453Z] [INFO] [Profile] Got 0 chars
+[2026-12-08T13:27:14.453Z] [INFO]   Email:   Not Found
+[2026-12-08T13:27:14.453Z] [INFO]   Email2:  —
+[2026-12-08T13:27:14.453Z] [INFO]   Phone:   Not Found
+[2026-12-08T13:27:14.453Z] [INFO]   Phone2:  —
+[2026-12-08T13:27:14.453Z] [INFO]   Website: Not Found
+[2026-12-08T13:27:14.461Z] [INFO]   [NoData] No contact info for "Akshay Kodwani" — row marked NoData
+[2026-12-08T13:27:14.561Z] [INFO] 
+  [18/351] "Alok Kumar Sahu"
+[2026-12-08T13:27:14.561Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2255772
+[2026-12-08T13:27:14.561Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2255772
+[2026-12-08T13:27:15.169Z] [INFO] [Profile] Scraping...
+[2026-12-08T13:27:20.215Z] [INFO] [Profile] Got 107 chars
+[2026-12-08T13:27:20.215Z] [INFO]   Email:   Not Found
+[2026-12-08T13:27:20.215Z] [INFO]   Email2:  —
+[2026-12-08T13:27:20.215Z] [INFO]   Phone:   Not Found
+[2026-12-08T13:27:20.216Z] [INFO]   Phone2:  —
+[2026-12-08T13:27:20.216Z] [INFO]   Website: https://www.thearjunamanor.com
+[2026-12-08T13:27:20.291Z] [INFO] [Excel] Row 19 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T13:27:20.324Z] [INFO] 
+  [19/351] "Amarinder Singh Chopra"
+[2026-12-08T13:27:20.325Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2168085
+[2026-12-08T13:27:20.325Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2168085
+[2026-12-08T13:27:20.951Z] [INFO] [Profile] Scraping...
+[2026-12-08T13:27:26.015Z] [INFO] [Profile] Got 311 chars
+[2026-12-08T13:27:26.015Z] [INFO]   Email:   aschopra@thekikarlodge.com
+[2026-12-08T13:27:26.015Z] [INFO]   Email2:  —
+[2026-12-08T13:27:26.016Z] [INFO]   Phone:   +919478964972
+[2026-12-08T13:27:26.016Z] [INFO]   Phone2:  —
+[2026-12-08T13:27:26.016Z] [INFO]   Website: http://www.thekikarlodge.com
+[2026-12-08T13:27:26.091Z] [INFO] [Excel] Row 20 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T13:27:26.141Z] [INFO] 
+  [20/351] "Amit Bindal"
+[2026-12-08T13:27:26.142Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2423861
+[2026-12-08T13:27:26.142Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2423861
+[2026-12-08T13:27:26.754Z] [INFO] [Profile] Scraping...
+[2026-12-08T13:27:31.831Z] [INFO] [Profile] Got 375 chars
+[2026-12-08T13:27:31.831Z] [INFO]   Email:   Lionamitbindal321f@gmail.com
+[2026-12-08T13:27:31.831Z] [INFO]   Email2:  —
+[2026-12-08T13:27:31.831Z] [INFO]   Phone:   9814643877
+[2026-12-08T13:27:31.831Z] [INFO]   Phone2:  9041530014
+[2026-12-08T13:27:31.832Z] [INFO]   Website: http://Www.parashotel.com
+[2026-12-08T13:27:31.910Z] [INFO] [Excel] Row 21 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T13:27:31.953Z] [INFO] 
+  [21/351] "Amit Dhamdhere"
+[2026-12-08T13:27:31.953Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1827474
+[2026-12-08T13:27:31.953Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1827474
+[2026-12-08T13:27:32.566Z] [INFO] [Profile] Scraping...
+[2026-12-08T13:27:37.623Z] [INFO] [Profile] Got 373 chars
+[2026-12-08T13:27:37.624Z] [INFO]   Email:   amit@arohasrushti.com
+[2026-12-08T13:27:37.624Z] [INFO]   Email2:  —
+[2026-12-08T13:27:37.624Z] [INFO]   Phone:   +91 75587 41852
+[2026-12-08T13:27:37.624Z] [INFO]   Phone2:  +91 9923604342
+[2026-12-08T13:27:37.624Z] [INFO]   Website: https://www.arohasrushti.com/
+[2026-12-08T13:27:37.713Z] [INFO] [Excel] Row 22 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T13:27:37.741Z] [INFO] 
+  [22/351] "Amit Kobat"
+[2026-12-08T13:27:37.742Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1823884
+[2026-12-08T13:27:37.742Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1823884
+[2026-12-08T13:27:38.379Z] [INFO] [Profile] Scraping...
+[2026-12-08T13:27:43.440Z] [INFO] [Profile] Got 287 chars
+[2026-12-08T13:27:43.440Z] [INFO]   Email:   gm@astorkolkata.com
+[2026-12-08T13:27:43.440Z] [INFO]   Email2:  —
+[2026-12-08T13:27:43.440Z] [INFO]   Phone:   9007684222
+[2026-12-08T13:27:43.441Z] [INFO]   Phone2:  —
+[2026-12-08T13:27:43.441Z] [INFO]   Website: http://www.astorkolkata.com
+[2026-12-08T13:27:43.522Z] [INFO] [Excel] Row 23 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T13:27:43.559Z] [INFO] 
+  [23/351] "Amit Kokate"
+[2026-12-08T13:27:43.559Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2412552
+[2026-12-08T13:27:43.559Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2412552
+[2026-12-08T13:27:44.175Z] [INFO] [Profile] Scraping...
+[2026-12-08T13:27:49.249Z] [INFO] [Profile] Got 107 chars
+[2026-12-08T13:27:49.249Z] [INFO]   Email:   Not Found
+[2026-12-08T13:27:49.249Z] [INFO]   Email2:  —
+[2026-12-08T13:27:49.249Z] [INFO]   Phone:   Not Found
+[2026-12-08T13:27:49.250Z] [INFO]   Phone2:  —
+[2026-12-08T13:27:49.250Z] [INFO]   Website: Not Found
+[2026-12-08T13:27:49.259Z] [INFO]   [NoData] No contact info for "Amit Kokate" — row marked NoData
+[2026-12-08T13:27:49.356Z] [INFO] 
+  [24/351] "Amit Mehrotra"
+[2026-12-08T13:27:49.356Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1857737
+[2026-12-08T13:27:49.356Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1857737
+[2026-12-08T13:27:49.963Z] [INFO] [Profile] Scraping...
+[2026-12-08T13:27:55.014Z] [INFO] [Profile] Got 0 chars
+[2026-12-08T13:27:55.015Z] [INFO]   Email:   Not Found
+[2026-12-08T13:27:55.015Z] [INFO]   Email2:  —
+[2026-12-08T13:27:55.015Z] [INFO]   Phone:   Not Found
+[2026-12-08T13:27:55.015Z] [INFO]   Phone2:  —
+[2026-12-08T13:27:55.015Z] [INFO]   Website: Not Found
+[2026-12-08T13:27:55.033Z] [INFO]   [NoData] No contact info for "Amit Mehrotra" — row marked NoData
+[2026-12-08T13:27:55.127Z] [INFO] 
+  [25/351] "Amit Minocha"
+[2026-12-08T13:27:55.128Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1791480
+[2026-12-08T13:27:55.128Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1791480
+[2026-12-08T13:27:55.809Z] [INFO] [Profile] Scraping...
+[2026-12-08T13:28:00.866Z] [INFO] [Profile] Got 325 chars
+[2026-12-08T13:28:00.866Z] [INFO]   Email:   maldevtafarms@gmail.com
+[2026-12-08T13:28:00.866Z] [INFO]   Email2:  —
+[2026-12-08T13:28:00.866Z] [INFO]   Phone:   +919997584321
+[2026-12-08T13:28:00.866Z] [INFO]   Phone2:  —
+[2026-12-08T13:28:00.866Z] [INFO]   Website: http://www.maldevtafarms.com
+[2026-12-08T13:28:00.938Z] [INFO] [Excel] Row 26 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T13:28:00.985Z] [INFO] 
+  [26/351] "Amit Patel"
+[2026-12-08T13:28:00.985Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1693531
+[2026-12-08T13:28:00.985Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1693531
+[2026-12-08T13:28:01.717Z] [INFO] [Profile] Scraping...
+[2026-12-08T13:28:06.782Z] [INFO] [Profile] Got 131 chars
+[2026-12-08T13:28:06.783Z] [INFO]   Email:   Not Found
+[2026-12-08T13:28:06.783Z] [INFO]   Email2:  —
+[2026-12-08T13:28:06.783Z] [INFO]   Phone:   Not Found
+[2026-12-08T13:28:06.783Z] [INFO]   Phone2:  —
+[2026-12-08T13:28:06.783Z] [INFO]   Website: https://hotelh.in/
+[2026-12-08T13:28:06.865Z] [INFO] [Excel] Row 27 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T13:28:06.900Z] [INFO] 
+  [27/351] "Amit Singh"
+[2026-12-08T13:28:06.900Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2495787
+[2026-12-08T13:28:06.900Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2495787
+[2026-12-08T13:28:07.600Z] [INFO] [Profile] Scraping...
+[2026-12-08T13:28:12.654Z] [INFO] [Profile] Got 201 chars
+[2026-12-08T13:28:12.654Z] [INFO]   Email:   Not Found
+[2026-12-08T13:28:12.654Z] [INFO]   Email2:  —
+[2026-12-08T13:28:12.654Z] [INFO]   Phone:   Not Found
+[2026-12-08T13:28:12.654Z] [INFO]   Phone2:  —
+[2026-12-08T13:28:12.654Z] [INFO]   Website: https://corbettregnumresort.com/
+[2026-12-08T13:28:12.733Z] [INFO] [Excel] Row 28 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T13:28:12.779Z] [INFO] 
+  [28/351] "Anand Chatterjee"
+[2026-12-08T13:28:12.779Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1087182
+[2026-12-08T13:28:12.779Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1087182
+[2026-12-08T13:28:13.502Z] [INFO] [Profile] Scraping...
+[2026-12-08T13:28:18.567Z] [INFO] [Profile] Got 312 chars
+[2026-12-08T13:28:18.568Z] [INFO]   Email:   anandchatterjee@hotmail.com
+[2026-12-08T13:28:18.568Z] [INFO]   Email2:  —
+[2026-12-08T13:28:18.568Z] [INFO]   Phone:   +918326751000
+[2026-12-08T13:28:18.568Z] [INFO]   Phone2:  +919769668785
+[2026-12-08T13:28:18.568Z] [INFO]   Website: http://www.planethollywoodgoa.com
+[2026-12-08T13:28:18.665Z] [INFO] [Excel] Row 29 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T13:28:18.703Z] [INFO] 
+  [29/351] "Anand Rampure Vittal Rao"
+[2026-12-08T13:28:18.703Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2390713
+[2026-12-08T13:28:18.704Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2390713
+[2026-12-08T13:28:19.972Z] [INFO] [Profile] Scraping...
+[2026-12-08T13:28:25.031Z] [INFO] [Profile] Got 341 chars
+[2026-12-08T13:28:25.031Z] [INFO]   Email:   encantodestinations@gmail.com
+[2026-12-08T13:28:25.032Z] [INFO]   Email2:  —
+[2026-12-08T13:28:25.032Z] [INFO]   Phone:   9962986776
+[2026-12-08T13:28:25.032Z] [INFO]   Phone2:  —
+[2026-12-08T13:28:25.032Z] [INFO]   Website: http://encantofarmstays.com
+[2026-12-08T13:28:25.104Z] [INFO] [Excel] Row 30 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T13:28:25.143Z] [INFO] 
+  [30/351] "Anantharaman Dhamodharan"
+[2026-12-08T13:28:25.143Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1711525
+[2026-12-08T13:28:25.143Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1711525
+[2026-12-08T13:28:29.803Z] [INFO] [Profile] Scraping...
+[2026-12-08T13:28:34.866Z] [INFO] [Profile] Got 147 chars
+[2026-12-08T13:28:34.867Z] [INFO]   Email:   hoteldreamland288@gmail.com
+[2026-12-08T13:28:34.867Z] [INFO]   Email2:  —
+[2026-12-08T13:28:34.867Z] [INFO]   Phone:   Not Found
+[2026-12-08T13:28:34.867Z] [INFO]   Phone2:  —
+[2026-12-08T13:28:34.867Z] [INFO]   Website: Not Found
+[2026-12-08T13:28:35.035Z] [INFO] [Excel] Row 31 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T13:28:35.080Z] [INFO] 
+  [31/351] "ANIL NAIR"
+[2026-12-08T13:28:35.081Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2340563
+[2026-12-08T13:28:35.081Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2340563
+[2026-12-08T13:28:35.687Z] [INFO] [Profile] Scraping...
+[2026-12-08T13:28:40.741Z] [INFO] [Profile] Got 311 chars
+[2026-12-08T13:28:40.742Z] [INFO]   Email:   gm@imahouse.in
+[2026-12-08T13:28:40.742Z] [INFO]   Email2:  —
+[2026-12-08T13:28:40.742Z] [INFO]   Phone:   9388359129
+[2026-12-08T13:28:40.742Z] [INFO]   Phone2:  9847003366
+[2026-12-08T13:28:40.742Z] [INFO]   Website: http://WWW.IMACOCHIN.ORG
+[2026-12-08T13:28:40.826Z] [INFO] [Excel] Row 32 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T13:28:40.855Z] [INFO] 
+  [32/351] "Anjana Pretheep"
+[2026-12-08T13:28:40.855Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2478230
+[2026-12-08T13:28:40.855Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2478230
+[2026-12-08T13:28:41.918Z] [INFO] [Profile] Scraping...
+[2026-12-08T13:28:46.969Z] [INFO] [Profile] Got 373 chars
+[2026-12-08T13:28:46.969Z] [INFO]   Email:   anjanapretheep@gmail.com
+[2026-12-08T13:28:46.969Z] [INFO]   Email2:  —
+[2026-12-08T13:28:46.969Z] [INFO]   Phone:   +919495631511
+[2026-12-08T13:28:46.969Z] [INFO]   Phone2:  +919072011177
+[2026-12-08T13:28:46.969Z] [INFO]   Website: http://www.prathibaheritage.com
+[2026-12-08T13:28:47.050Z] [INFO] [Excel] Row 33 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T13:28:47.075Z] [INFO] 
+  [33/351] "Ankita Kapoor"
+[2026-12-08T13:28:47.075Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1697179
+[2026-12-08T13:28:47.075Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=1697179
+[2026-12-08T13:28:48.070Z] [INFO] [Profile] Scraping...
+[2026-12-08T13:28:53.131Z] [INFO] [Profile] Got 319 chars
+[2026-12-08T13:28:53.131Z] [INFO]   Email:   ankikhanna30@gmail.com
+[2026-12-08T13:28:53.131Z] [INFO]   Email2:  —
+[2026-12-08T13:28:53.131Z] [INFO]   Phone:   7052163611
+[2026-12-08T13:28:53.132Z] [INFO]   Phone2:  —
+[2026-12-08T13:28:53.132Z] [INFO]   Website: http://www.yatharthinn.com
+[2026-12-08T13:28:53.226Z] [INFO] [Excel] Row 34 → DONE in "Event & Business Service (Hotel"
+[2026-12-08T13:28:53.254Z] [INFO] 
+  [34/351] "Anmol Bakaya"
+[2026-12-08T13:28:53.254Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2408806
+[2026-12-08T13:28:53.254Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2408806
+[2026-12-08T13:28:54.255Z] [INFO] [Profile] Scraping...
+[2026-12-08T13:28:59.313Z] [INFO] [Profile] Got 0 chars
+[2026-12-08T13:28:59.313Z] [INFO]   Email:   Not Found
+[2026-12-08T13:28:59.313Z] [INFO]   Email2:  —
+[2026-12-08T13:28:59.313Z] [INFO]   Phone:   Not Found
+[2026-12-08T13:28:59.313Z] [INFO]   Phone2:  —
+[2026-12-08T13:28:59.314Z] [INFO]   Website: Not Found
+[2026-12-08T13:28:59.322Z] [INFO]   [NoData] No contact info for "Anmol Bakaya" — row marked NoData
+[2026-12-08T13:28:59.452Z] [INFO] 
+  [35/351] "Anoop Ajay Kumar"
+[2026-12-08T13:28:59.452Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2507898
+[2026-12-08T13:28:59.452Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2507898
+[2026-12-08T13:29:00.179Z] [INFO] [Profile] Scraping...
+[2026-12-08T13:29:04.940Z] [ERROR] [Profile] Scrape failed: page.waitForTimeout: Target page, context or browser has been closed
+[2026-12-08T13:29:04.944Z] [INFO]   [NoData] No contact info for "Anoop Ajay Kumar" — row marked NoData
+[2026-12-08T13:29:05.090Z] [INFO] 
+  [36/351] "Antony Sagayaraj S"
+[2026-12-08T13:29:05.090Z] [INFO]   URL: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2410081
+[2026-12-08T13:29:05.091Z] [INFO] [Profile] Opening: https://www.bniconnectglobal.com/web/secure/networkHome?userId=2410081
+[2026-12-08T13:29:05.094Z] [ERROR]   [Error] "Antony Sagayaraj S": browserContext.newPage: Target page, context or browser has been closed
+[2026-12-08T13:29:05.095Z] [INFO]   [NoData] No contact info for "Antony Sagayaraj S" — row marked NoData

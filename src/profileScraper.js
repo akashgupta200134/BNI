@@ -1,114 +1,3 @@
-// // src/profileScraper.js
-// import cfg           from '../config.js';
-// import * as fileUtils from './fileUtils.js';
-// import * as loginMod  from './login.js';
-
-// export async function openProfile(context, profileUrl) {
-//   console.log(`[Profile] Opening: ${profileUrl}`);
-//   const profilePage = await context.newPage();
-//   profilePage.setDefaultTimeout(cfg.ACTION_TIMEOUT);
-//   profilePage.setDefaultNavigationTimeout(cfg.NAV_TIMEOUT);
-//   await profilePage.goto(profileUrl, { waitUntil: 'domcontentloaded', timeout: cfg.NAV_TIMEOUT });
-//   return profilePage;
-// }
-
-// export async function scrapeProfilePage(profilePage) {
-//   console.log('[Profile] Scraping...');
-
-//   try {
-//     await profilePage.waitForLoadState('domcontentloaded', { timeout: cfg.NAV_TIMEOUT });
-//     await profilePage.waitForTimeout(5000);
-
-//     // Session expiry check
-//     const originalUrl = profilePage.url();
-//     if (originalUrl.includes('/login')) {
-//       const wasExpired = await loginMod.reAuthIfNeeded(profilePage);
-//       if (wasExpired) {
-//         await profilePage.goto(originalUrl, { waitUntil: 'domcontentloaded', timeout: cfg.NAV_TIMEOUT });
-//         await profilePage.waitForTimeout(3000);
-//       }
-//     }
-
-//     await profilePage.waitForSelector('#root', { timeout: 10000 }).catch(() => {});
-//     await profilePage.waitForTimeout(2000);
-
-//     const profileText = await extractProfileText(profilePage);
-//     fileUtils.writeTextFile(cfg.DATA_TXT, profileText);
-//     console.log(`[Profile] Got ${profileText.length} chars`);
-
-//     const contacts = fileUtils.parseContactDetails(profileText);
-//     console.log(`  Email:   ${contacts.email}`);
-//     console.log(`  Email2:  ${contacts.email2 || '—'}`);
-//     console.log(`  Phone:   ${contacts.phone}`);
-//     console.log(`  Phone2:  ${contacts.phone2 || '—'}`);
-//     console.log(`  Website: ${contacts.website}`);
-//     return contacts;
-
-//   } catch (err) {
-//     console.error('[Profile] Scrape failed:', err.message);
-//     return { email: 'Not Found', email2: '', phone: 'Not Found', phone2: '', website: 'Not Found' };
-//   }
-// }
-
-// async function extractProfileText(page) {
-//   return await page.evaluate(() => {
-//     const collected = [];
-
-//     // ── Priority 1: Direct href links (mailto:, tel:, https) ──────────────
-//     // These are the most reliable — BNI puts actual contact links in the profile
-//     document.querySelectorAll('a[href]').forEach(a => {
-//       const href = (a.getAttribute('href') || '').trim();
-//       if (href.startsWith('mailto:')) {
-//         const email = href.replace('mailto:', '').split('?')[0].trim();
-//         if (email) collected.push(`Email: ${email}`);
-//       }
-//       if (href.startsWith('tel:')) {
-//         const phone = href.replace('tel:', '').trim();
-//         if (phone) collected.push(`Phone: ${phone}`);
-//       }
-//       if (href.startsWith('http') &&
-//           !href.includes('bniconnectglobal') &&
-//           !href.includes('bni.com') &&
-//           !href.includes('bni.in') &&
-//           !href.includes('javascript:')) {
-//         collected.push(`Website: ${href}`);
-//       }
-//     });
-
-//     // ── Priority 2: PAD's exact CSS path ──────────────────────────────────
-//     try {
-//       const el = document.querySelector(
-//         'body > div:first-child > div > div > div:nth-child(2) > div:nth-child(2) > div:first-child > div:nth-child(2) > div > div:first-child'
-//       );
-//       if (el && el.innerText.trim().length > 20) collected.push(el.innerText);
-//     } catch {}
-
-//     // ── Priority 3: Profile/contact class containers ───────────────────────
-//     try {
-//       document.querySelectorAll(
-//         '[class*="profile"], [class*="contact"], [class*="member"], [class*="networkHome"]'
-//       ).forEach(s => {
-//         const t = (s.innerText || '').trim();
-//         if (t.length > 20) collected.push(t);
-//       });
-//     } catch {}
-
-//     // ── Priority 4: Full body text (catch-all for regex) ──────────────────
-//     collected.push(document.body?.innerText || '');
-
-//     return collected.join('\n');
-//   });
-// }
-
-
-
-
-
-
-
-
-
-
 // src/profileScraper.js
 import cfg            from '../config.js';
 import * as fileUtils from './fileUtils.js';
@@ -141,11 +30,15 @@ export async function scrapeProfilePage(profilePage) {
     }
 
     await profilePage.waitForSelector('#root', { timeout: 10_000 }).catch(() => {});
-    await profilePage.waitForTimeout(1500);
+    // Wait specifically until BNI's Personal Details / Professional Details card mounts
+    await profilePage.waitForSelector('text=/Personal Details|Professional Details/i', {
+      timeout: 8000,
+    }).catch(() => {});
+    await profilePage.waitForTimeout(1000);
 
     const profileText = await extractProfileText(profilePage);
     fileUtils.writeTextFile(cfg.DATA_TXT, profileText);
-    console.log(`[Profile] Extracted ${profileText.length} scoped chars`);
+    console.log(`[Profile] Got ${profileText.length} chars`);
 
     const contacts = fileUtils.parseContactDetails(profileText);
     console.log(`  Email:   ${contacts.email}`);
@@ -157,7 +50,7 @@ export async function scrapeProfilePage(profilePage) {
 
   } catch (err) {
     console.error('[Profile] Scrape failed:', err.message);
-    return { email: 'Not Found', email2: '', phone: 'Not Found', phone2: '', website: 'Not Found' };
+    return { email: 'Not Found', email2: '', phone: 'Not Found', phone2: '', website: 'Not Found', _error: true };
   }
 }
 
@@ -165,44 +58,71 @@ async function extractProfileText(page) {
   return await page.evaluate(() => {
     const collected = [];
 
-    // Scope strictly to main/profile containers and exclude header, nav, and footer
     const isChromeElement = (el) =>
       Boolean(el.closest('header, nav, footer, [role="navigation"], [role="banner"], [role="contentinfo"]'));
 
-    const profileContainer =
-      document.querySelector('main, [class*="profile" i], [class*="member" i], [class*="networkHome" i]') ||
+    const mainRoot =
+      document.querySelector('main') ||
+      document.querySelector('#root > div > div:nth-child(2)') ||
       document.body;
 
-    // Priority 1: Direct href links INSIDE the profile container (never header/footer)
-    profileContainer.querySelectorAll('a[href]').forEach(a => {
+    // 1. Find the exact "Personal Details" card (contains phone, email, website, address)
+    const leafNodes = [...mainRoot.querySelectorAll('h1,h2,h3,h4,h5,h6,p,div,span')];
+    const personalHeading = leafNodes.find(
+      el => el.childElementCount === 0 && /^Personal Details$/i.test(el.textContent.trim())
+    );
+
+    let scopeContainer = null;
+    if (personalHeading) {
+      let parent = personalHeading.parentElement;
+      for (let depth = 0; depth < 5; depth++) {
+        if (!parent || parent === mainRoot) break;
+        const txt = (parent.innerText || '').trim();
+        // Stop right before the container expands to include Professional Details or Testimonials
+        if (/Professional Details|Testimonials/i.test(txt)) break;
+        if (txt.length >= 20) scopeContainer = parent;
+        parent = parent.parentElement;
+      }
+    }
+
+    // Fallback to mainRoot (stripped of header/nav/footer) if Personal Details heading wasn't found
+    if (!scopeContainer) {
+      scopeContainer = mainRoot.cloneNode(true);
+      scopeContainer
+        .querySelectorAll('header, nav, footer, [role="navigation"], [role="banner"], [role="contentinfo"]')
+        .forEach(el => el.remove());
+    }
+
+    // 2. Extract mailto:, tel:, and external website links inside the scoped card
+    scopeContainer.querySelectorAll('a[href]').forEach(a => {
       if (isChromeElement(a)) return;
       const href = (a.getAttribute('href') || '').trim();
-      if (href.startsWith('mailto:')) {
+      if (/^mailto:/i.test(href)) {
         const email = href.replace(/^mailto:/i, '').split('?')[0].trim();
         if (email) collected.push(`Email: ${email}`);
-      } else if (href.startsWith('tel:')) {
+      } else if (/^tel:/i.test(href)) {
         const phone = href.replace(/^tel:/i, '').trim();
         if (phone) collected.push(`Phone: ${phone}`);
-      } else if (/^https?:\/\//i.test(href) &&
-          !href.includes('bniconnectglobal') &&
-          !href.includes('bni.com') &&
-          !href.includes('bni.in')) {
+      } else if (
+        /^https?:\/\//i.test(href) &&
+        !href.includes('bniconnectglobal') &&
+        !href.includes('bni.com') &&
+        !href.includes('bni.in') &&
+        !href.includes('facebook.com') &&
+        !href.includes('instagram.com') &&
+        !href.includes('linkedin.com') &&
+        !href.includes('twitter.com') &&
+        !href.includes('x.com') &&
+        !href.includes('youtube.com')
+      ) {
         collected.push(`Website: ${href}`);
       }
     });
 
-    // Priority 2: Specific profile/contact sections
-    document.querySelectorAll(
-      '[class*="profile" i], [class*="contact" i], [class*="member" i], [class*="networkHome" i]'
-    ).forEach(sec => {
-      if (isChromeElement(sec)) return;
-      const t = (sec.innerText || '').trim();
-      if (t.length > 20) collected.push(t);
-    });
-
-    // Fallback only if scoped selectors yielded very little text
-    if (collected.join('\n').trim().length < 50 && profileContainer) {
-      collected.push(profileContainer.innerText || '');
+    // 3. Extract the card's visible text so plain-text phone numbers (e.g. 8011004512) are captured
+    const cardText = (scopeContainer.innerText || '').trim();
+    if (cardText && !/Data not found\./i.test(cardText)) {
+      collected.push(cardText);
     }
 
     return collected.join('\n');
